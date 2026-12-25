@@ -105,7 +105,7 @@ const gameClip = movie('demo-2048', 'recording of the 2048 game', 1280, 720);
 const COURSE = 'https://www.udemy.com/course/splunk-observability-cloud-synthetics-and-rum-basics/';
 // Save a lesson as assets/udemy-preview.mp4 and it plays here. Until then the cover opens the free preview on Udemy.
 const lesson = fs.existsSync(path.join(__dirname, 'assets/udemy-preview.mp4'))
-  ? '<video class="lesson" src="assets/udemy-preview.mp4" poster="assets/udemy-course.jpg" width="1000" height="563" controls playsinline preload="none"></video>'
+  ? '<video class="lesson" src="assets/udemy-preview.mp4" poster="assets/udemy-preview.jpg" width="1280" height="720" controls playsinline preload="none"></video>'
   : `<a class="lesson" href="${COURSE}" aria-label="Watch the free preview on Udemy"><img src="assets/udemy-course.jpg" width="1000" height="563" loading="lazy" alt="Cover of my Splunk Observability Cloud course"><span class="btn solid">${I.play} Watch free preview</span></a>`;
 const previews = `<ul class="previews">${[['Introduction', '2:09'], ['Creating a Splunk RUM token', '3:00'], ['How to host a web app for Splunk Synthetics monitoring', '2:34'], ['Creating a Synthetics browser test', '2:31']].map(([t, m]) => `<li><span>${t}</span><span>${m}</span></li>`).join('')}</ul>`;
 
@@ -258,7 +258,7 @@ P.ai = win({
 
 P.course = win({
   id: 'udemy-course',
-  media: `<div class="media">${lesson}<p class="cap">The introduction lesson, read by a presenter. More free lessons on Udemy:</p>${previews}</div>`,
+  media: `<div class="media">${lesson}<p class="cap">The practical part of lesson 2: creating a Splunk RUM token. Silent waits are sped up. Free lessons on Udemy:</p>${previews}</div>`,
   title: 'Splunk Observability Cloud: Synthetics and RUM Basics',
   tags: 'Udemy · Instructor · Splunk · Synthetics · RUM',
   text: 'My practical, hands-on Udemy course on synthetic monitoring and real user monitoring. It is based on the kinds of issues engineers meet in real projects, and teaches concepts you can apply directly in your own work.',
