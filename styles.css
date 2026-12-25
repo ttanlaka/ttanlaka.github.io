@@ -77,7 +77,10 @@ h1 { font-size: clamp(42px, 6.5vw, 83px); line-height: 1.05; }
 .roles h2 { text-align: center; }
 .stage { position: relative; height: 350px; margin-top: 24px; }
 .card { position: absolute; left: 50%; top: 0; width: 260px; margin-left: -130px; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: center; cursor: pointer; transition: transform 0.7s ease, opacity 0.7s ease; }
-.card .tile { margin: 0; display: grid; place-items: center; height: 180px; border-radius: 12px; background: #0b0d0b; color: var(--main); font-size: 62px; line-height: 1; text-shadow: var(--glow); }
+.card .tile { margin: 0; display: grid; place-items: center; height: 180px; border-radius: 12px; position: relative; overflow: hidden; background: #fff; }
+.card .tile img { width: 72%; height: auto; }
+.card .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgba(31, 214, 44, 0.22) 50%, transparent 58%); transform: translateX(-100%); animation: shine 5s ease-in-out infinite; }
+@keyframes shine { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
 .card strong { display: block; margin-top: 12px; font-size: 26px; line-height: 1.2; }
 .card .when { display: block; margin-top: 8px; color: var(--main); font-size: 15px; line-height: 1.4; }
 
@@ -112,9 +115,6 @@ h1 { font-size: clamp(42px, 6.5vw, 83px); line-height: 1.05; }
 .row p.about { margin-top: 18px; max-width: 68ch; }
 .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .shots img { width: 100%; height: auto; border-radius: 8px; }
-.course { display: grid; place-items: center; align-content: center; gap: 14px; min-height: 230px; text-align: center; font-size: 25px; line-height: 1.3; }
-.course .icon { width: 58px; height: 58px; }
-
 .checks li { padding: 9px 6px; font-size: 15px; line-height: 1.5; }
 .checks li + li { border-top: 1px solid var(--dim); }
 .checks strong { display: block; color: var(--main); }
@@ -155,9 +155,8 @@ button.n:hover { background: #10230f; }
 .intro { padding: 28px 24px 34px; text-align: center; }
 .intro h1 { font-size: clamp(44px, 6vw, 67px); }
 .intro > p { max-width: 520px; text-wrap: balance; text-wrap: balance; margin: 12px auto 0; line-height: 1.5; }
-.feature { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; aspect-ratio: 16 / 9; border-radius: 16px; background: radial-gradient(circle at 50% 40%, #0d3512, #060906 70%); text-align: center; text-decoration: none; font-size: 20px; }
-.feature .icon { width: 84px; height: 84px; }
-.feature strong { font-size: clamp(24px, 3vw, 38px); line-height: 1.2; }
+.pitch + .pitch { margin-top: 14px; }
+.contact .panel p + p { margin-top: 12px; }
 .handle { margin-top: 18px; }
 .split .next { margin-top: 56px; }
 .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
@@ -190,6 +189,31 @@ button.n:hover { background: #10230f; }
 .vcard .link:hover { border-color: var(--main); }
 .vcard small { display: block; color: #b9bfba; font-size: 14px; }
 .vcard .site { margin-top: 20px; font-size: 14px; }
+
+/* Udemy lesson */
+.lesson { position: relative; display: block; width: 100%; height: auto; border: 1px solid var(--main); border-radius: 10px; overflow: hidden; box-shadow: var(--glow); }
+.lesson img { display: block; width: 100%; height: auto; transition: transform 0.6s ease; }
+.lesson:hover img { transform: scale(1.04); }
+.lesson .btn { position: absolute; left: 12px; bottom: 12px; min-height: 0; padding: 5px 12px; font-size: 14px; line-height: 1.4; white-space: nowrap; }
+.course-name { margin-top: 20px; font-size: 24px; }
+.course-name a { text-decoration: none; }
+.media .lesson + .cap { margin-top: 14px; }
+.previews { margin-top: 8px; font-size: 15px; line-height: 1.5; }
+.previews li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid var(--dim); }
+.previews li span:last-child { color: var(--main); }
+
+/* Moving pictures */
+.clip { display: block; width: 100%; padding: 0; border: 1px solid var(--main); border-radius: 10px; overflow: hidden; background: #000; box-shadow: var(--glow); cursor: pointer; }
+.clip video { display: block; width: 100%; height: auto; }
+.zoom { display: block; margin-bottom: 8px; }
+.zoom img { width: 100%; height: auto; border-radius: 6px; transition: transform 0.4s ease; }
+.zoom:hover img { transform: scale(1.02); }
+.flow b { animation: drop 1.6s ease-in-out infinite; }
+@keyframes drop { 50% { transform: translateY(4px); opacity: 0.4; } }
+.role { min-height: 1.4em; }
+.caret::after { content: ""; display: inline-block; width: 0.55em; height: 1em; margin-left: 4px; vertical-align: -0.12em; background: var(--main); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Labs */
 .lab { padding: 0 30px 32px; }
@@ -277,7 +301,7 @@ td.fires { color: var(--critical); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  body::before, .down { animation: none; }
+  body::before, .down, .card .tile::after, .flow b { animation: none; }
   .card, .js .reveal { transition: none; }
 }
 @media print {

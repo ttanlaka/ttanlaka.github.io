@@ -351,8 +351,41 @@
     });
   });
 
-  /* ---------- Falling letters ---------- */
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- App clips play while they are on screen ---------- */
+  const watching = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) target.pause();
+    else if (!calm && !target.dataset.stopped) target.play().catch(() => {});
+  }), { threshold: 0.3 });
+  document.querySelectorAll('.clip').forEach((b) => {
+    const v = b.querySelector('video');
+    v.muted = true;
+    watching.observe(v);
+    b.addEventListener('click', () => {
+      if (v.paused) { delete v.dataset.stopped; v.play().catch(() => {}); } else { v.dataset.stopped = '1'; v.pause(); }
+    });
+  });
+
+  /* ---------- Typed role ---------- */
+  const typed = $('typed');
+  if (typed && !calm) {
+    const roles = typed.dataset.roles.split('|'), shown = document.createElement('span'), all = document.createElement('span');
+    all.className = 'sr'; all.textContent = typed.textContent;
+    shown.className = 'caret'; shown.setAttribute('aria-hidden', 'true');
+    typed.replaceChildren(all, shown);
+    let r = 0, n = 0, step = 1;
+    (function type() {
+      n += step;
+      shown.textContent = roles[r].slice(0, n) || '\u200b';
+      let wait = step > 0 ? 65 : 30;
+      if (step > 0 && n >= roles[r].length) { step = -1; wait = 2200; }
+      else if (step < 0 && n <= 0) { step = 1; r = (r + 1) % roles.length; wait = 350; }
+      setTimeout(type, wait);
+    })();
+  }
+
+  /* ---------- Falling letters ---------- */
   (function rain() {
     const c = $('rain'), g = c.getContext('2d'), CELL = 18.5;
     const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ01';

@@ -4,7 +4,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 // Adds a short code made from a file's content to its address, so browsers fetch it again when it changes.
-const stamp = (html) => html.replace(/(src|href)="(styles\.css|app\.js|assets\/[^"?#]+)"/g, (_, attr, file) =>
+const stamp = (html) => html.replace(/(src|href|poster)="(styles\.css|app\.js|assets\/[^"?#]+)"/g, (_, attr, file) =>
   `${attr}="${file}?v=${crypto.createHash('sha1').update(fs.readFileSync(path.join(__dirname, file))).digest('hex').slice(0, 8)}"`);
 
 /* ---------- Shared pieces ---------- */
@@ -26,6 +26,7 @@ const I = {
   play: svg('<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 8l5 3-5 3zM8 21h8"/>'),
   github: '<svg class="icon solid-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.360.09 2 .27c1.530-1.040 2.200-.82 2.200-.82.44 1.100.16 1.920.08 2.120.51.56.82 1.270.82 2.150 0 3.070-1.870 3.750-3.650 3.950.29.25.54.73.54 1.480 0 1.070-.01 1.930-.01 2.200 0 .21.15.46.55.38A8.010 8.010 0 0016 8c0-4.420-3.580-8-8-8z"/></svg>',
 };
+const CONSULTING = 'https://gotelemetry.de/';
 const MAIL = 'tanlakaleo@yahoo.com';
 
 function page({ file, title, description, body, home = false, bare = false }) {
@@ -91,20 +92,32 @@ function win({ id, dot = '', media, title, tags, text, status = '', actions = ''
 const flow = (...steps) => `<div class="media flow">${steps.map((s) => `<span>${s}</span>`).join('<b aria-hidden="true">↓</b>')}</div>`;
 const states = (rows) => `<div class="media"><ul class="checks">${rows.map(([a, b]) => `<li><strong>${a}</strong> ${b}</li>`).join('')}</ul></div>`;
 
+/* ---------- Moving pictures ---------- */
+const clip = `<button class="clip" type="button" aria-label="Pause or play the COSMARS clip"><video src="assets/cosmars-loop.mp4" poster="assets/cosmars-loop.jpg" width="960" height="540" muted loop playsinline preload="none"></video></button>`;
+
+/* ---------- Udemy course ---------- */
+const COURSE = 'https://www.udemy.com/course/splunk-observability-cloud-synthetics-and-rum-basics/';
+// Save a lesson as assets/udemy-preview.mp4 and it plays here. Until then the cover opens the free preview on Udemy.
+const lesson = fs.existsSync(path.join(__dirname, 'assets/udemy-preview.mp4'))
+  ? '<video class="lesson" src="assets/udemy-preview.mp4" poster="assets/udemy-course.jpg" width="1000" height="563" controls playsinline preload="none"></video>'
+  : `<a class="lesson" href="${COURSE}" aria-label="Watch the free preview on Udemy"><img src="assets/udemy-course.jpg" width="1000" height="563" loading="lazy" alt="Cover of my Splunk Observability Cloud course"><span class="btn solid">${I.play} Watch free preview</span></a>`;
+const previews = `<ul class="previews">${[['Introduction', '2:09'], ['Creating a Splunk RUM token', '3:00'], ['How to host a web app for Splunk Synthetics monitoring', '2:34'], ['Creating a Synthetics browser test', '2:31']].map(([t, m]) => `<li><span>${t}</span><span>${m}</span></li>`).join('')}</ul>`;
+
 /* ---------- Projects ---------- */
 const P = {};
 
 P.otel = win({
   id: 'cosmars-monitoring',
-  media: `<div class="media"><p class="cap">Service targets over 30 days</p><table class="mini">
+  media: `<div class="media"><a class="zoom" href="assets/cosmars-dashboard.jpg"><img src="assets/cosmars-dashboard.jpg" width="1400" height="845" loading="lazy" alt="Grafana dashboard during the test: error budgets in red, burn rate rising and two alerts firing"></a>
+          <p class="cap">My Grafana dashboard during an outage I caused on purpose. Select it to enlarge.</p><table class="mini">
           <tr><th>Journey</th><th>Good means</th><th>Target</th></tr>
           <tr><td>Pages</td><td>Loads within 2 seconds</td><td>99.5%</td></tr>
           <tr><td>Lesson voice</td><td>No server error</td><td>99%</td></tr>
           <tr><td>API</td><td>No server error</td><td>99.5%</td></tr></table>
-          <p class="cap pipe">App → OpenTelemetry Collector → Tempo and Prometheus → Grafana</p></div>`,
+          </div>`,
   title: 'Monitoring COSMARS with OpenTelemetry',
   tags: 'OpenTelemetry · Prometheus · Tempo · Grafana · SLO',
-  text: 'My own live app as an observability project. Every server request becomes a trace, three service targets show whether users are being served well, and two burn rate alerts each link to a runbook. IP addresses, cookies and full web addresses never leave the server.',
+  text: 'My own live app as an observability project. Every server request becomes a trace, three service targets show whether users are being served well, and two burn rate alerts each link to a runbook. To test it I stopped the database, and the first alert fired after 2 minutes 45 seconds. IP addresses, cookies and full web addresses never leave the server.',
   status: 'runs on my own computer with test traffic. Production is the next step.',
   actions: more('#cosmars', 'See the app'),
 });
@@ -225,6 +238,7 @@ P.prtg = win({
   title: 'PRTG Platform Engineering',
   tags: 'PRTG · SNMP · SMTP · Citrix ADC',
   text: 'I run PRTG day to day, from single sites to environments with thousands of devices. This work makes the platform easier to trust: up to date, clearly structured, and with alerts that arrive the same way every time.',
+  actions: `<a class="btn" href="${CONSULTING}">PRTG consulting ▸</a>`,
 });
 
 P.ai = win({
@@ -239,19 +253,16 @@ P.ai = win({
 
 P.course = win({
   id: 'udemy-course',
-  media: `<div class="media course glow">${I.play}Synthetics and<br>RUM Basics</div>`,
+  media: `<div class="media">${lesson}<p class="cap">Free lessons on Udemy</p>${previews}</div>`,
   title: 'Splunk Observability Cloud: Synthetics and RUM Basics',
   tags: 'Udemy · Instructor · Splunk · Synthetics · RUM',
   text: 'My practical, hands-on Udemy course on synthetic monitoring and real user monitoring. It is based on the kinds of issues engineers meet in real projects, and teaches concepts you can apply directly in your own work.',
-  // Add the course address here: actions: '<a class="btn" href="...">View on Udemy ▸</a>',
+  actions: `<a class="btn" href="${COURSE}">View on Udemy ▸</a>`,
 });
 
 P.cosmars = win({
   id: 'cosmars',
-  media: `<div class="media shots">
-          <img src="assets/cosmars-saturn-ui.jpg" width="560" height="1217" loading="lazy" alt="COSMARS app showing Saturn">
-          <img src="assets/cosmars-earth-ui.jpg" width="560" height="1217" loading="lazy" alt="COSMARS app showing Earth">
-          <img src="assets/cosmars-academy-ui.jpg" width="560" height="1217" loading="lazy" alt="COSMARS Academy lessons"></div>`,
+  media: `<div class="media">${clip}</div>`,
   title: 'COSMARS',
   tags: 'Next.js · Three.js · Postgres · iOS',
   text: 'An interactive 3D solar system for the web and iPhone that I created and run. The planets sit where they are today, based on NASA JPL data. Follow Apollo 11, 12 and 15 to the Moon, or take short lessons in the Academy. Free, with no ads and no account needed.',
@@ -287,7 +298,7 @@ const card = (tile, name, line) => `<button class="card" type="button"><span cla
 page({
   file: 'index.html', home: true,
   title: 'Leo Tanlaka, Observability Engineer',
-  description: 'Observability engineer and Udemy instructor in Mainz, Germany. Splunk Observability Cloud, OpenTelemetry, ThousandEyes and PRTG, with labs you can try.',
+  description: 'Observability engineer and Udemy instructor in Mainz, Germany. Splunk Observability Cloud, OpenTelemetry, ThousandEyes and PRTG, plus PRTG consulting and labs you can try.',
   body: `
   <section class="hero" id="about-me">
     <div class="panel">
@@ -295,12 +306,14 @@ page({
       <div>
         <p class="hi glow reveal">Hi, I'm</p>
         <h1 class="reveal">Leo Tanlaka</h1>
-        <p class="role glow reveal">Observability Engineer · Udemy Instructor</p>
-        <p class="pitch reveal">I build the monitoring that tells a bank which service is failing, who owns it and what to do next. My main tools are Splunk Observability Cloud, OpenTelemetry, Cisco ThousandEyes and PRTG.</p>
+        <p class="role glow reveal"><span id="typed" data-roles="Observability Engineer|PRTG Engineer|Udemy Instructor">Observability Engineer · Udemy Instructor</span></p>
+        <p class="pitch reveal">I set up monitoring from scratch, check that its data can be trusted and help teams run it properly in production. I look after PRTG every day, from single sites to environments with thousands of devices.</p>
+        <p class="pitch reveal">I also work with Splunk Observability Cloud, OpenTelemetry, ThousandEyes, Datadog, Prometheus and Grafana, and I teach Splunk Synthetics and RUM on Udemy.</p>
         <ul class="facts reveal">
           <li>${I.school}MBA · Anhalt University of Applied Sciences · 2020</li>
           <li>${I.pin}Mainz, Germany</li>
           <li>${I.chat}English, German and French</li>
+          <li>${I.pulse}<a href="${CONSULTING}">PRTG consulting · gotelemetry.de</a></li>
         </ul>
         <div class="actions reveal">
           <a class="btn solid" href="resume.html">Resume ${I.doc}</a>
@@ -314,20 +327,27 @@ page({
   <section class="roles" id="roles">
     <h2>Experience</h2>
     <div class="stage" id="stage">
-      ${card('2022', 'Uffective', 'Data Engineer | Early 2022')}
-      ${card('2022', 'Accenture', 'Observability Engineer | 2022 to 2024')}
-      ${card('2024', 'Grenke AG', 'Observability Engineer | 2024 to today')}
-      ${card(I.play, 'Udemy', 'Instructor | Splunk Observability Cloud')}
+      ${card('<img src="assets/logo-uffective.jpg" width="567" height="120" alt="">', 'Uffective', 'Data Engineer | Early 2022')}
+      ${card('<img src="assets/logo-accenture.svg" width="117" height="30" alt="">', 'Accenture', 'Observability Engineer | 2022 to 2024')}
+      ${card('<img src="assets/logo-grenke.svg" width="113" height="33" alt="">', 'Grenke AG', 'Observability Engineer | 2024 to today')}
+      ${card('<img src="assets/logo-udemy.svg" width="213" height="80" alt="">', 'Udemy', 'Instructor | Splunk Observability Cloud')}
     </div>
   </section>
 
   <section class="split">
     <div class="reveal">
       <h2>My Latest Course</h2>
-      <a class="feature glow" href="projects.html#udemy-course">${I.play}<span>Splunk Observability Cloud</span><strong>Synthetics and RUM Basics</strong></a>
-      <p class="handle"><a class="more" href="projects.html#udemy-course">On Udemy, about the course ${I.arrow}</a></p>
+      ${lesson}
+      <h3 class="course-name"><a href="${COURSE}">Splunk Observability Cloud: Synthetics and RUM Basics</a></h3>
+      <p class="handle">Four of the nine lessons are free to watch:</p>
+      ${previews}
+      <p class="handle"><a class="more" href="${COURSE}">See the course on Udemy ${I.arrow}</a></p>
       <h2 class="next">What I Work With</h2>
       <ul class="tools">${['Splunk Observability Cloud', 'OpenTelemetry', 'Cisco ThousandEyes', 'PRTG', 'Splunk ITSI', 'Splunk Enterprise', 'Datadog', 'Prometheus', 'Grafana', 'Kubernetes', 'OpenShift', 'Azure', 'AWS', 'Terraform', 'Ansible'].map((t) => `<li class="pill">${t}</li>`).join('')}</ul>
+      <h2 class="next">What I Build</h2>
+      ${clip}
+      <p class="handle">COSMARS, my 3D solar system for the web and iPhone.</p>
+      <p class="handle"><a class="more" href="https://cosmars.space">Open the app ${I.arrow}</a></p>
     </div>
     <div class="reveal">
       <h2>What I've Been Up To</h2>
@@ -348,10 +368,12 @@ page({
 
   <section class="contact" id="contact">
     <div class="panel reveal">
-      <h2>Talk about monitoring?</h2>
-      <p>Write to me in English, German or French.</p>
+      <h2>Need help with PRTG?</h2>
+      <p>I check, repair and tune PRTG environments at fixed prices: fewer false alarms, no unneeded sensors and stable remote probes. The first 30-minute call is free.</p>
+      <p>For anything else, write to me in English, German or French.</p>
       <div class="actions">
-        <a class="btn solid" href="mailto:${MAIL}">${I.mail} Email</a>
+        <a class="btn solid" href="${CONSULTING}">${I.pulse} PRTG consulting</a>
+        <a class="btn" href="mailto:${MAIL}">${I.mail} Email</a>
         <a class="btn" href="https://github.com/ttanlaka">${I.github} GitHub</a>
         <a class="btn" href="resume.html">${I.doc} Resume</a>
       </div>
@@ -410,6 +432,7 @@ page({
     <a class="btn solid" href="index.html">${I.person} About me</a>
     <div class="pair"><a class="btn" href="mailto:${MAIL}">${I.mail} Email me</a><a class="btn" href="resume.html">${I.doc} Resume</a></div>
     <h2>Connect with me</h2>
+    <a class="link" href="${CONSULTING}">${I.pulse}<span>PRTG consulting<small>gotelemetry.de</small></span></a>
     <a class="link" href="https://github.com/ttanlaka">${I.github}<span>GitHub<small>github.com/ttanlaka</small></span></a>
     <a class="link" href="https://cosmars.space">${I.planet}<span>COSMARS<small>cosmars.space</small></span></a>
     <p class="site"><a href="index.html">ttanlaka.github.io</a></p>
