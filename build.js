@@ -271,10 +271,10 @@ P.ai = win({
 
 P.insights = win({
   id: 'insights-for-prtg',
-  media: film(movie('demo-insights', 'recording of Insights for PRTG: the home page, a year of failures on the timeline, then alarm emails sorted by the fix that would have stopped them', 1280, 720), 'The app with made-up sample data: the home page, a year on the timeline, and 979 alarm emails that could have been 361.'),
+  media: film(movie('demo-insights', 'recording of Insights for PRTG: the home page, a failure that spreads over the network map, then alarm emails sorted by the fix that could have stopped them', 1280, 720), 'The app with made-up sample data: the home page, a failure replayed on the network map, and an estimate of the alarm emails you could avoid.'),
   title: 'Insights for PRTG',
   tags: 'PRTG · Alert noise · React · TypeScript · PowerShell',
-  text: 'PRTG tells you what is down. This open source Windows app shows the few causes behind most alarms, what the downtime cost and which disk fills up next. It also replays the alarm history and shows which dependencies and waiting times would have stopped the unnecessary emails. Every error is explained in plain words, and a report for managers is one click away. It only reads from PRTG, and the data stays on your PC.',
+  text: 'PRTG tells you what is down. This open source Windows app shows the few causes behind most alarms, what the downtime cost and which disk fills up next. A network map replays how a failure spread and explains the probable root cause. The app also estimates which dependencies and waiting times would reduce alarm emails. Every error is explained in plain words, and a report for managers is one click away. It only reads from PRTG, and the data stays on your PC.',
   status: 'early version, tested with sample data, a simulated PRTG server and the log of one small real one. The live demo uses made-up data.',
   actions: '<a class="btn" href="insights/">Try the live demo ▸</a><a class="btn" href="https://github.com/ttanlaka/insights-for-prtg/releases/latest">Download ▸</a><a class="btn" href="https://github.com/ttanlaka/insights-for-prtg">See the code ▸</a>',
 });
