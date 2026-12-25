@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Leo Tanlaka</title>
+<meta name="description" content="Observability projects by Leo Tanlaka: OpenTelemetry, PRTG, alerting labs you can try, and the COSMARS app.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5'/%3E%3Cpath d='M2 13h5l3-8 4 14 3-6h5' fill='none' stroke='%231fd62c' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="home lit" href="index.html" aria-label="Home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg></a>
+  <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <nav id="nav" aria-label="Main"><ul>
+    <li><a href="index.html#about-me">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="posts.html">Posts</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="resume.html">Resume</a></li>
+  </ul></nav>
+  <div class="social">
+    <a href="https://cosmars.space" aria-label="COSMARS"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M6.8 14.2C3.6 16.5 1.7 18.6 2.3 19.6c.9 1.5 6.4-.4 12.200-4.300S24 7 21.700 4.400c-.8-.9-3 .1-5.700 1.800"/></svg></a>
+    <a href="https://github.com/ttanlaka" aria-label="GitHub"><svg class="icon solid-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.360.09 2 .27c1.530-1.040 2.200-.82 2.200-.82.44 1.100.16 1.920.08 2.120.51.56.82 1.270.82 2.150 0 3.070-1.870 3.750-3.650 3.950.29.25.54.73.54 1.480 0 1.070-.01 1.930-.01 2.200 0 .21.15.46.55.38A8.010 8.010 0 0016 8c0-4.420-3.580-8-8-8z"/></svg></a>
+    <a href="mailto:tanlakaleo@yahoo.com" aria-label="Email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.500"/><path d="M3 6.500l9 7 9-7"/></svg></a>
+  </div>
+</header>
+<main id="main">
+
+  <section class="intro"><h1>Projects</h1>
+    <p>Monitoring work from my job, labs you can try in the browser, and things I build in my own time.</p>
+    <p>Each one says how far it has got.</p></section>
+  <section class="projects">
+    <article class="panel win  reveal" id="cosmars-monitoring">
+      <header class="glow"><i></i><i></i><i></i><span>cosmars-monitoring</span></header>
+      <div class="row">
+        <div class="media"><p class="cap">Service targets over 30 days</p><table class="mini">
+          <tr><th>Journey</th><th>Good means</th><th>Target</th></tr>
+          <tr><td>Pages</td><td>Loads within 2 seconds</td><td>99.5%</td></tr>
+          <tr><td>Lesson voice</td><td>No server error</td><td>99%</td></tr>
+          <tr><td>API</td><td>No server error</td><td>99.5%</td></tr></table>
+          <p class="cap pipe">App → OpenTelemetry Collector → Tempo and Prometheus → Grafana</p></div>
+        <div>
+          <h3>Monitoring COSMARS with OpenTelemetry</h3>
+          <p class="tags">OpenTelemetry · Prometheus · Tempo · Grafana · SLO</p>
+          <p class="about">My own live app as an observability project. Every server request becomes a trace, three service targets show whether users are being served well, and two burn rate alerts each link to a runbook. IP addresses, cookies and full web addresses never leave the server.</p>
+          <p class="status">Status: runs on my own computer with test traffic. Production is the next step.</p>
+          <div class="actions"><a class="more" href="#cosmars">See the app <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a></div>
+        </div>
+      </div>
+    </article>
+    <article class="panel win amber reveal" id="outage-lab">
+      <header class="glow"><i></i><i></i><i></i><span>outage-lab</span></header>
+      <div class="row">
+        <div class="media"><p class="cap">Click a part to break it or repair it</p>
+          <div class="topo" id="topo">
+            <button type="button" class="n lb" data-node="lb">Load balancer<b></b></button>
+            <div class="n svc" data-svc="Web">Web service<b></b></div><div class="n svc" data-svc="API">API service<b></b></div>
+            <button type="button" class="n" data-node="web-1">web-1<b></b></button><button type="button" class="n" data-node="web-2">web-2<b></b></button>
+            <button type="button" class="n" data-node="api-1">api-1<b></b></button><button type="button" class="n" data-node="api-2">api-2<b></b></button>
+          </div>
+          <p class="cap duel"><span><b id="o-plain"></b> emails without dependencies</span><span><b id="o-smart"></b> with dependencies</span></p></div>
+        <div>
+          <h3>Load Balancer Outage Lab</h3>
+          <p class="tags">PRTG · Dependencies · Alerting · JavaScript</p>
+          <p class="about">Break a load balancer or its servers and see which emails go out. Without sensor dependencies, one fault can set off eleven alarms. With them, the team gets one message that names the cause. Inspired by my work on Citrix NetScaler monitoring in PRTG.</p>
+          
+          <div class="actions"><a class="more" href="posts.html#one-outage-one-email">Read more <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a><button class="btn try" type="button" aria-expanded="false" aria-controls="lab-outage">Play ▸</button></div>
+        </div>
+      </div>
+      <div class="lab" id="lab-outage">
+        <div class="presets">
+          <button class="btn" type="button" data-break="lb">Load balancer fails</button>
+          <button class="btn" type="button" data-break="web-1">One server fails</button>
+          <button class="btn" type="button" data-break="web-1 web-2">All web servers fail</button>
+          <button class="btn" type="button" data-break="">Repair everything</button>
+        </div>
+        <div class="mails">
+          <div><h4>Without dependencies</h4><ul id="o-plain-list"></ul></div>
+          <div><h4>With dependencies</h4><ul id="o-smart-list"></ul></div>
+        </div>
+        <p>A simulation with eleven sensors. It assumes the monitoring server reaches the web and API servers only through the load balancer.</p>
+      </div>
+    </article>
+    <article class="panel win  reveal" id="alert-tuning">
+      <header class="glow"><i></i><i></i><i></i><span>alert-tuning</span></header>
+      <div class="row">
+        <div class="media">
+          <figure class="chart" id="alert-chart"><figcaption>Response time in milliseconds, simulated data</figcaption></figure>
+          <ul class="legend">
+            <li><svg viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#3a403b"/></svg>Real incident</li>
+            <li><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M4 1h10L9 11z" fill="#fff"/></svg>Useful page</li>
+            <li><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M4 1h10L9 11z" fill="#000" stroke="#ff5c5c" stroke-width="1.6"/></svg>False or repeated page</li>
+          </ul></div>
+        <div>
+          <h3>Alert Tuning Lab</h3>
+          <p class="tags">Alert noise · Thresholds · Simulation · JavaScript</p>
+          <p class="about">One simulated day with three real incidents and many harmless spikes. Tune the rule until it catches all three without paging anyone for nothing.</p>
+          
+          <div class="actions"><a class="more" href="posts.html#fewer-pages">Read more <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a><button class="btn try" type="button" aria-expanded="false" aria-controls="lab-alerts">Try it ▸</button></div>
+        </div>
+      </div>
+      <div class="lab" id="lab-alerts">
+        <div class="presets">
+          <button class="btn" type="button" id="p-noisy">Noisy rule</button>
+          <button class="btn" type="button" id="p-tuned">Tuned rule</button>
+          <button class="btn" type="button" id="p-day">Simulate another day</button>
+        </div>
+        <div class="controls">
+          <div><label for="thr">Alert above <output id="thr-out"></output></label><input id="thr" type="range" min="250" max="800" step="10" value="340"></div>
+          <div><label for="hold">Must last for <output id="hold-out"></output></label><input id="hold" type="range" min="1" max="30" step="1" value="1"></div>
+          <div><label for="group">Group repeats within <output id="group-out"></output></label><input id="group" type="range" min="0" max="60" step="5" value="0"></div>
+        </div>
+        <dl class="stats">
+          <div><dt>Pages sent</dt><dd id="a-pages"></dd></div>
+          <div><dt>False or repeated</dt><dd id="a-false"></dd></div>
+          <div><dt>Incidents caught</dt><dd id="a-caught"></dd></div>
+          <div><dt>Average time to detect</dt><dd id="a-delay"></dd></div>
+        </dl>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+      </div>
+    </article>
+    <article class="panel win  reveal" id="error-budget">
+      <header class="glow"><i></i><i></i><i></i><span>error-budget</span></header>
+      <div class="row">
+        <figure class="media chart" id="budget-chart"><figcaption>Error budget left, % of the 30-day budget</figcaption></figure>
+        <div>
+          <h3>Error Budget Lab</h3>
+          <p class="tags">SLO · Burn rate · Alerting · JavaScript</p>
+          <p class="about">An incident starts and a share of requests fails. See how fast it uses up a 30-day error budget, and which alert would reach the on-call engineer first.</p>
+          
+          <div class="actions"><a class="more" href="posts.html#error-budget">Read more <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a><button class="btn try" type="button" aria-expanded="false" aria-controls="lab-budget">Try it ▸</button></div>
+        </div>
+      </div>
+      <div class="lab" id="lab-budget">
+        <div class="controls">
+          <div><label for="slo">Availability target</label><select id="slo"><option value="99">99%</option><option value="99.5">99.5%</option><option value="99.9" selected>99.9%</option><option value="99.95">99.95%</option><option value="99.99">99.99%</option></select></div>
+          <div><label for="err">Requests failing <output id="err-out"></output></label><input id="err" type="range" min="-2" max="2" step="0.05" value="0.3"></div>
+          <div><label for="dur">Incident length <output id="dur-out"></output></label><input id="dur" type="range" min="0" max="1" step="0.01" value="0.62"></div>
+        </div>
+        <dl class="stats">
+          <div><dt>Burn rate</dt><dd id="b-burn"></dd></div>
+          <div><dt>Budget used</dt><dd id="b-used"></dd></div>
+          <div><dt>Budget gone after</dt><dd id="b-gone"></dd></div>
+          <div><dt>First alert after</dt><dd id="b-first"></dd></div>
+        </dl>
+        <div class="scroll"><table class="rules">
+          <thead><tr><th>Alert rule</th><th>Windows</th><th>Action</th><th>Result</th></tr></thead>
+          <tbody id="rules"></tbody>
+        </table></div>
+        <p>Assumes steady traffic, a constant failure rate and a full budget at the start. The rules are the multiwindow burn rate alerts from Google's SRE Workbook.</p>
+      </div>
+    </article>
+    <article class="panel win  reveal" id="otel-rollout">
+      <header class="glow"><i></i><i></i><i></i><span>otel-rollout</span></header>
+      <div class="row">
+        <div class="media flow"><span>Production servers</span><b aria-hidden="true">↓</b><span>OpenTelemetry Collector</span><b aria-hidden="true">↓</b><span>Splunk</span></div>
+        <div>
+          <h3>OpenTelemetry Collector Rollout</h3>
+          <p class="tags">OpenTelemetry · Splunk · Production servers</p>
+          <p class="about">Collectors on production servers send telemetry to Splunk in one open standard, so teams work from the same data and the format is not tied to one vendor.</p>
+          <p class="status">Status: deployed</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="panel win amber reveal" id="prtg-platform">
+      <header class="glow"><i></i><i></i><i></i><span>prtg-platform</span></header>
+      <div class="row">
+        <div class="media"><ul class="checks"><li><strong>Platform upgrade</strong> Completed, with backups and snapshots</li><li><strong>Standard email notifications</strong> Implemented and tested</li><li><strong>Separate production and test monitoring</strong> Designed</li><li><strong>Citrix NetScaler monitoring over SNMP</strong> Partly in place</li><li><strong>Automatic NetScaler outage emails</strong> In progress</li></ul></div>
+        <div>
+          <h3>PRTG Platform Engineering</h3>
+          <p class="tags">PRTG · SNMP · SMTP · Citrix ADC</p>
+          <p class="about">I run PRTG day to day, from single sites to environments with thousands of devices. This work makes the platform easier to trust: up to date, clearly structured, and with alerts that arrive the same way every time.</p>
+          
+          
+        </div>
+      </div>
+    </article>
+    <article class="panel win amber reveal" id="ai-monitoring">
+      <header class="glow"><i></i><i></i><i></i><span>ai-monitoring</span></header>
+      <div class="row">
+        <div class="media flow"><span>PRTG</span><b aria-hidden="true">↓</b><span>REST API</span><b aria-hidden="true">↓</b><span>MCP server</span><b aria-hidden="true">↓</b><span>AI assistant</span></div>
+        <div>
+          <h3>AI-Assisted Infrastructure Monitoring</h3>
+          <p class="tags">PRTG · REST API · MCP · AI</p>
+          <p class="about">Connecting PRTG to an AI platform through its REST API and the Model Context Protocol. The goal is to ask about the state of the infrastructure in plain language.</p>
+          <p class="status">Status: integration started</p>
+          
+        </div>
+      </div>
+    </article>
+    <article class="panel win  reveal" id="udemy-course">
+      <header class="glow"><i></i><i></i><i></i><span>udemy-course</span></header>
+      <div class="row">
+        <div class="media course glow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 8l5 3-5 3zM8 21h8"/></svg>Synthetics and<br>RUM Basics</div>
+        <div>
+          <h3>Splunk Observability Cloud: Synthetics and RUM Basics</h3>
+          <p class="tags">Udemy · Instructor · Splunk · Synthetics · RUM</p>
+          <p class="about">My practical, hands-on Udemy course on synthetic monitoring and real user monitoring. It is based on the kinds of issues engineers meet in real projects, and teaches concepts you can apply directly in your own work.</p>
+          
+          
+        </div>
+      </div>
+    </article>
+    <article class="panel win  reveal" id="cosmars">
+      <header class="glow"><i></i><i></i><i></i><span>cosmars</span></header>
+      <div class="row">
+        <div class="media shots">
+          <img src="assets/cosmars-saturn-ui.jpg" width="560" height="1217" loading="lazy" alt="COSMARS app showing Saturn">
+          <img src="assets/cosmars-earth-ui.jpg" width="560" height="1217" loading="lazy" alt="COSMARS app showing Earth">
+          <img src="assets/cosmars-academy-ui.jpg" width="560" height="1217" loading="lazy" alt="COSMARS Academy lessons"></div>
+        <div>
+          <h3>COSMARS</h3>
+          <p class="tags">Next.js · Three.js · Postgres · iOS</p>
+          <p class="about">An interactive 3D solar system for the web and iPhone that I created and run. The planets sit where they are today, based on NASA JPL data. Follow Apollo 11, 12 and 15 to the Moon, or take short lessons in the Academy. Free, with no ads and no account needed.</p>
+          
+          <div class="actions"><a class="btn" href="https://cosmars.space">Open it ▸</a><a class="btn" href="https://apps.apple.com/app/id6839838333">App Store ▸</a></div>
+        </div>
+      </div>
+    </article>
+    <article class="panel win  reveal" id="portfolio-website">
+      <header class="glow"><i></i><i></i><i></i><span>portfolio-website</span></header>
+      <div class="row">
+        <div class="media"><p class="cap" id="trace-title">How this page just loaded for you</p><ol id="trace" aria-labelledby="trace-title"><li>This trace needs JavaScript.</li></ol></div>
+        <div>
+          <h3>Personal Website</h3>
+          <p class="tags">HTML · CSS · JavaScript · Git</p>
+          <p class="about">This site measures itself. The trace shows each step of this page load, timed in your own browser. The timings are not sent to anyone.</p>
+          
+          <div class="actions"><a class="btn" href="https://github.com/ttanlaka/ttanlaka.github.io">View the code ▸</a></div>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section class="contact"><div class="panel reveal">
+    <h2>How I work</h2>
+    <p>An alarm is only useful if someone knows what to do with it. Every alert I build should reach the right person, say what is wrong and lead to a <span class="glow">fix that lasts</span>.</p>
+    <p class="chain">Detect → Notify → Diagnose → Fix → Prevent</p>
+    <p>After an incident, the finding becomes permanent detection, so the same problem is caught earlier next time.</p>
+  </div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

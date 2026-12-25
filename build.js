@@ -1,0 +1,467 @@
+// Writes the five pages of the site. Edit the text here, then run: node build.js
+const fs = require('fs');
+const path = require('path');
+
+/* ---------- Shared pieces ---------- */
+const svg = (d, extra = '') => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"${extra}>${d}</svg>`;
+const I = {
+  pulse: svg('<path d="M2 13h5l3-8 4 14 3-6h5"/>'),
+  menu: svg('<path d="M3 6h18M3 12h18M3 18h18"/>'),
+  planet: svg('<circle cx="12" cy="12" r="5.5"/><path d="M6.8 14.2C3.6 16.5 1.7 18.6 2.3 19.6c.9 1.5 6.4-.4 12.200-4.300S24 7 21.700 4.400c-.8-.9-3 .1-5.700 1.800"/>'),
+  mail: svg('<rect x="2" y="4.5" width="20" height="15" rx="2.500"/><path d="M3 6.500l9 7 9-7"/>'),
+  school: svg('<path d="M1.500 9L12 4l10.500 5L12 14zM6 11.500V17c3.500 2.600 8.500 2.600 12 0v-5.500"/>'),
+  pin: svg('<path d="M12 22c4.500-5.500 7-9 7-12.500a7 7 0 10-14 0C5 13 7.500 16.500 12 22z"/><circle cx="12" cy="9.500" r="2.500"/>'),
+  chat: svg('<path d="M3 5h18v12H9l-5 4v-4H3z"/>'),
+  doc: svg('<path d="M5 2h9l5 5v15H5zM8.500 12h7M8.500 16h7"/>'),
+  arrow: svg('<path d="M3 12h18M14 5l7 7-7 7"/>'),
+  down: svg('<path d="M2 8l10 9 10-9"/>'),
+  save: svg('<path d="M12 3v12M7 10l5 5 5-5M3 16v5h18v-5"/>'),
+  out: svg('<path d="M10 4H4v16h16v-6M14 3h7v7M21 3L11 13"/>'),
+  person: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/>'),
+  play: svg('<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 8l5 3-5 3zM8 21h8"/>'),
+  github: '<svg class="icon solid-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.360.09 2 .27c1.530-1.040 2.200-.82 2.200-.82.44 1.100.16 1.920.08 2.120.51.56.82 1.270.82 2.150 0 3.070-1.870 3.750-3.650 3.950.29.25.54.73.54 1.480 0 1.070-.01 1.930-.01 2.200 0 .21.15.46.55.38A8.010 8.010 0 0016 8c0-4.420-3.580-8-8-8z"/></svg>',
+};
+const MAIL = 'tanlakaleo@yahoo.com';
+
+function page({ file, title, description, body, home = false, bare = false }) {
+  const header = bare ? '' : `
+<header class="top">
+  <a class="home${home ? '' : ' lit'}" href="index.html" aria-label="Home">${I.pulse}</a>
+  <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">${I.menu}</button>
+  <nav id="nav" aria-label="Main"><ul>
+    <li><a href="index.html#about-me">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="posts.html">Posts</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="resume.html">Resume</a></li>
+  </ul></nav>
+  <div class="social">
+    <a href="https://cosmars.space" aria-label="COSMARS">${I.planet}</a>
+    <a href="https://github.com/ttanlaka" aria-label="GitHub">${I.github}</a>
+    <a href="mailto:${MAIL}" aria-label="Email">${I.mail}</a>
+  </div>
+</header>`;
+  fs.writeFileSync(path.join(__dirname, file), `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5'/%3E%3Cpath d='M2 13h5l3-8 4 14 3-6h5' fill='none' stroke='%231fd62c' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+${header}
+<main id="main">
+${body}
+</main>
+<script src="app.js"></script>
+</body>
+</html>
+`);
+}
+
+const more = (href, text = 'Read more') => `<a class="more" href="${href}">${text} ${I.arrow}</a>`;
+function win({ id, dot = '', media, title, tags, text, status = '', actions = '', extra = '' }) {
+  return `
+    <article class="panel win ${dot} reveal" id="${id}">
+      <header class="glow"><i></i><i></i><i></i><span>${id}</span></header>
+      <div class="row">
+        ${media}
+        <div>
+          <h3>${title}</h3>
+          <p class="tags">${tags}</p>
+          <p class="about">${text}</p>
+          ${status ? `<p class="status">Status: ${status}</p>` : ''}
+          ${actions ? `<div class="actions">${actions}</div>` : ''}
+        </div>
+      </div>${extra}
+    </article>`;
+}
+const flow = (...steps) => `<div class="media flow">${steps.map((s) => `<span>${s}</span>`).join('<b aria-hidden="true">↓</b>')}</div>`;
+const states = (rows) => `<div class="media"><ul class="checks">${rows.map(([a, b]) => `<li><strong>${a}</strong> ${b}</li>`).join('')}</ul></div>`;
+
+/* ---------- Projects ---------- */
+const P = {};
+
+P.otel = win({
+  id: 'cosmars-monitoring',
+  media: `<div class="media"><p class="cap">Service targets over 30 days</p><table class="mini">
+          <tr><th>Journey</th><th>Good means</th><th>Target</th></tr>
+          <tr><td>Pages</td><td>Loads within 2 seconds</td><td>99.5%</td></tr>
+          <tr><td>Lesson voice</td><td>No server error</td><td>99%</td></tr>
+          <tr><td>API</td><td>No server error</td><td>99.5%</td></tr></table>
+          <p class="cap pipe">App → OpenTelemetry Collector → Tempo and Prometheus → Grafana</p></div>`,
+  title: 'Monitoring COSMARS with OpenTelemetry',
+  tags: 'OpenTelemetry · Prometheus · Tempo · Grafana · SLO',
+  text: 'My own live app as an observability project. Every server request becomes a trace, three service targets show whether users are being served well, and two burn rate alerts each link to a runbook. IP addresses, cookies and full web addresses never leave the server.',
+  status: 'runs on my own computer with test traffic. Production is the next step.',
+  actions: more('#cosmars', 'See the app'),
+});
+
+P.outage = win({
+  id: 'outage-lab',
+  dot: 'amber',
+  media: `<div class="media"><p class="cap">Click a part to break it or repair it</p>
+          <div class="topo" id="topo">
+            <button type="button" class="n lb" data-node="lb">Load balancer<b></b></button>
+            <div class="n svc" data-svc="Web">Web service<b></b></div><div class="n svc" data-svc="API">API service<b></b></div>
+            <button type="button" class="n" data-node="web-1">web-1<b></b></button><button type="button" class="n" data-node="web-2">web-2<b></b></button>
+            <button type="button" class="n" data-node="api-1">api-1<b></b></button><button type="button" class="n" data-node="api-2">api-2<b></b></button>
+          </div>
+          <p class="cap duel"><span><b id="o-plain"></b> emails without dependencies</span><span><b id="o-smart"></b> with dependencies</span></p></div>`,
+  title: 'Load Balancer Outage Lab',
+  tags: 'PRTG · Dependencies · Alerting · JavaScript',
+  text: 'Break a load balancer or its servers and see which emails go out. Without sensor dependencies, one fault can set off eleven alarms. With them, the team gets one message that names the cause. Inspired by my work on Citrix NetScaler monitoring in PRTG.',
+  actions: `${more('posts.html#one-outage-one-email')}<button class="btn try" type="button" aria-expanded="false" aria-controls="lab-outage">Play ▸</button>`,
+  extra: `
+      <div class="lab" id="lab-outage">
+        <div class="presets">
+          <button class="btn" type="button" data-break="lb">Load balancer fails</button>
+          <button class="btn" type="button" data-break="web-1">One server fails</button>
+          <button class="btn" type="button" data-break="web-1 web-2">All web servers fail</button>
+          <button class="btn" type="button" data-break="">Repair everything</button>
+        </div>
+        <div class="mails">
+          <div><h4>Without dependencies</h4><ul id="o-plain-list"></ul></div>
+          <div><h4>With dependencies</h4><ul id="o-smart-list"></ul></div>
+        </div>
+        <p>A simulation with eleven sensors. It assumes the monitoring server reaches the web and API servers only through the load balancer.</p>
+      </div>`,
+});
+
+P.alerts = win({
+  id: 'alert-tuning',
+  media: `<div class="media">
+          <figure class="chart" id="alert-chart"><figcaption>Response time in milliseconds, simulated data</figcaption></figure>
+          <ul class="legend">
+            <li><svg viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#3a403b"/></svg>Real incident</li>
+            <li><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M4 1h10L9 11z" fill="#fff"/></svg>Useful page</li>
+            <li><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M4 1h10L9 11z" fill="#000" stroke="#ff5c5c" stroke-width="1.6"/></svg>False or repeated page</li>
+          </ul></div>`,
+  title: 'Alert Tuning Lab',
+  tags: 'Alert noise · Thresholds · Simulation · JavaScript',
+  text: 'One simulated day with three real incidents and many harmless spikes. Tune the rule until it catches all three without paging anyone for nothing.',
+  actions: `${more('posts.html#fewer-pages')}<button class="btn try" type="button" aria-expanded="false" aria-controls="lab-alerts">Try it ▸</button>`,
+  extra: `
+      <div class="lab" id="lab-alerts">
+        <div class="presets">
+          <button class="btn" type="button" id="p-noisy">Noisy rule</button>
+          <button class="btn" type="button" id="p-tuned">Tuned rule</button>
+          <button class="btn" type="button" id="p-day">Simulate another day</button>
+        </div>
+        <div class="controls">
+          <div><label for="thr">Alert above <output id="thr-out"></output></label><input id="thr" type="range" min="250" max="800" step="10" value="340"></div>
+          <div><label for="hold">Must last for <output id="hold-out"></output></label><input id="hold" type="range" min="1" max="30" step="1" value="1"></div>
+          <div><label for="group">Group repeats within <output id="group-out"></output></label><input id="group" type="range" min="0" max="60" step="5" value="0"></div>
+        </div>
+        <dl class="stats">
+          <div><dt>Pages sent</dt><dd id="a-pages"></dd></div>
+          <div><dt>False or repeated</dt><dd id="a-false"></dd></div>
+          <div><dt>Incidents caught</dt><dd id="a-caught"></dd></div>
+          <div><dt>Average time to detect</dt><dd id="a-delay"></dd></div>
+        </dl>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+      </div>`,
+});
+
+P.budget = win({
+  id: 'error-budget',
+  media: '<figure class="media chart" id="budget-chart"><figcaption>Error budget left, % of the 30-day budget</figcaption></figure>',
+  title: 'Error Budget Lab',
+  tags: 'SLO · Burn rate · Alerting · JavaScript',
+  text: 'An incident starts and a share of requests fails. See how fast it uses up a 30-day error budget, and which alert would reach the on-call engineer first.',
+  actions: `${more('posts.html#error-budget')}<button class="btn try" type="button" aria-expanded="false" aria-controls="lab-budget">Try it ▸</button>`,
+  extra: `
+      <div class="lab" id="lab-budget">
+        <div class="controls">
+          <div><label for="slo">Availability target</label><select id="slo"><option value="99">99%</option><option value="99.5">99.5%</option><option value="99.9" selected>99.9%</option><option value="99.95">99.95%</option><option value="99.99">99.99%</option></select></div>
+          <div><label for="err">Requests failing <output id="err-out"></output></label><input id="err" type="range" min="-2" max="2" step="0.05" value="0.3"></div>
+          <div><label for="dur">Incident length <output id="dur-out"></output></label><input id="dur" type="range" min="0" max="1" step="0.01" value="0.62"></div>
+        </div>
+        <dl class="stats">
+          <div><dt>Burn rate</dt><dd id="b-burn"></dd></div>
+          <div><dt>Budget used</dt><dd id="b-used"></dd></div>
+          <div><dt>Budget gone after</dt><dd id="b-gone"></dd></div>
+          <div><dt>First alert after</dt><dd id="b-first"></dd></div>
+        </dl>
+        <div class="scroll"><table class="rules">
+          <thead><tr><th>Alert rule</th><th>Windows</th><th>Action</th><th>Result</th></tr></thead>
+          <tbody id="rules"></tbody>
+        </table></div>
+        <p>Assumes steady traffic, a constant failure rate and a full budget at the start. The rules are the multiwindow burn rate alerts from Google's SRE Workbook.</p>
+      </div>`,
+});
+
+P.collector = win({
+  id: 'otel-rollout',
+  media: flow('Production servers', 'OpenTelemetry Collector', 'Splunk'),
+  title: 'OpenTelemetry Collector Rollout',
+  tags: 'OpenTelemetry · Splunk · Production servers',
+  text: 'Collectors on production servers send telemetry to Splunk in one open standard, so teams work from the same data and the format is not tied to one vendor.',
+  status: 'deployed',
+});
+
+P.prtg = win({
+  id: 'prtg-platform',
+  dot: 'amber',
+  media: states([
+    ['Platform upgrade', 'Completed, with backups and snapshots'],
+    ['Standard email notifications', 'Implemented and tested'],
+    ['Separate production and test monitoring', 'Designed'],
+    ['Citrix NetScaler monitoring over SNMP', 'Partly in place'],
+    ['Automatic NetScaler outage emails', 'In progress'],
+  ]),
+  title: 'PRTG Platform Engineering',
+  tags: 'PRTG · SNMP · SMTP · Citrix ADC',
+  text: 'I run PRTG day to day, from single sites to environments with thousands of devices. This work makes the platform easier to trust: up to date, clearly structured, and with alerts that arrive the same way every time.',
+});
+
+P.ai = win({
+  id: 'ai-monitoring',
+  dot: 'amber',
+  media: flow('PRTG', 'REST API', 'MCP server', 'AI assistant'),
+  title: 'AI-Assisted Infrastructure Monitoring',
+  tags: 'PRTG · REST API · MCP · AI',
+  text: 'Connecting PRTG to an AI platform through its REST API and the Model Context Protocol. The goal is to ask about the state of the infrastructure in plain language.',
+  status: 'integration started',
+});
+
+P.course = win({
+  id: 'udemy-course',
+  media: `<div class="media course glow">${I.play}Synthetics and<br>RUM Basics</div>`,
+  title: 'Splunk Observability Cloud: Synthetics and RUM Basics',
+  tags: 'Udemy · Instructor · Splunk · Synthetics · RUM',
+  text: 'My practical, hands-on Udemy course on synthetic monitoring and real user monitoring. It is based on the kinds of issues engineers meet in real projects, and teaches concepts you can apply directly in your own work.',
+  // Add the course address here: actions: '<a class="btn" href="...">View on Udemy ▸</a>',
+});
+
+P.cosmars = win({
+  id: 'cosmars',
+  media: `<div class="media shots">
+          <img src="assets/cosmars-saturn-ui.jpg" width="560" height="1217" loading="lazy" alt="COSMARS app showing Saturn">
+          <img src="assets/cosmars-earth-ui.jpg" width="560" height="1217" loading="lazy" alt="COSMARS app showing Earth">
+          <img src="assets/cosmars-academy-ui.jpg" width="560" height="1217" loading="lazy" alt="COSMARS Academy lessons"></div>`,
+  title: 'COSMARS',
+  tags: 'Next.js · Three.js · Postgres · iOS',
+  text: 'An interactive 3D solar system for the web and iPhone that I created and run. The planets sit where they are today, based on NASA JPL data. Follow Apollo 11, 12 and 15 to the Moon, or take short lessons in the Academy. Free, with no ads and no account needed.',
+  actions: '<a class="btn" href="https://cosmars.space">Open it ▸</a><a class="btn" href="https://apps.apple.com/app/id6839838333">App Store ▸</a>',
+});
+
+P.site = win({
+  id: 'portfolio-website',
+  media: '<div class="media"><p class="cap" id="trace-title">How this page just loaded for you</p><ol id="trace" aria-labelledby="trace-title"><li>This trace needs JavaScript.</li></ol></div>',
+  title: 'Personal Website',
+  tags: 'HTML · CSS · JavaScript · Git',
+  text: 'This site measures itself. The trace shows each step of this page load, timed in your own browser. The timings are not sent to anyone.',
+  actions: '<a class="btn" href="https://github.com/ttanlaka/ttanlaka.github.io">View the code ▸</a>',
+});
+
+/* ---------- Posts ---------- */
+const posts = [
+  { id: 'one-outage-one-email', img: 'lab-outage.jpg', alt: 'Outage lab with a failed load balancer', link: 'projects.html#outage-lab',
+    title: 'One outage should send one email',
+    text: 'When a load balancer goes down, every sensor behind it goes red too. I built a small lab with eleven sensors to show what that does to an inbox. One failed load balancer sends eleven emails. With sensor dependencies it sends one, and that one names the cause. It also treats a single failed server differently: if the service still runs on the second one, it can wait until morning.' },
+  { id: 'fewer-pages', img: 'lab-alerts.jpg', alt: 'Alert tuning lab with a simulated day of response times', link: 'projects.html#alert-tuning',
+    title: 'Fewer pages, same incidents',
+    text: 'I simulated 300 days, each with three real incidents and plenty of harmless spikes, and ran two alert rules over them. The noisy rule sent about 30 pages a day. The tuned rule waits five minutes and groups repeats, and sent about 3. It still caught all three incidents on 295 of the 300 days. The price is a slower first alert.' },
+  { id: 'error-budget', img: 'lab-budget.jpg', alt: 'Error budget lab showing the budget left during an incident', link: 'projects.html#error-budget',
+    title: 'How fast does an error budget burn?',
+    text: 'Two percent of requests failing does not sound dramatic. With a 99.9% target it burns the budget twenty times too fast, and a whole month of allowed failures is gone in 36 hours. A burn rate alert notices after 43 minutes. I built a lab where you can change the target, the failure rate and the length of the incident.' },
+];
+const DATE = 'Dec 25, 2026';
+const postImg = (p) => `<img src="assets/${p.img}" width="900" height="506" loading="lazy" alt="${p.alt}">`;
+
+/* ---------- Home ---------- */
+const card = (tile, name, line) => `<button class="card" type="button"><span class="tile">${tile}</span><strong class="glow">${name}</strong><span class="when">${line}</span></button>`;
+page({
+  file: 'index.html', home: true,
+  title: 'Leo Tanlaka, Observability Engineer',
+  description: 'Observability engineer and Udemy instructor in Mainz, Germany. Splunk Observability Cloud, OpenTelemetry, ThousandEyes and PRTG, with labs you can try.',
+  body: `
+  <section class="hero" id="about-me">
+    <div class="panel">
+      <img class="portrait reveal" src="assets/leo-tanlaka.jpg" width="716" height="716" alt="Portrait of Leo Tanlaka">
+      <div>
+        <p class="hi glow reveal">Hi, I'm</p>
+        <h1 class="reveal">Leo Tanlaka</h1>
+        <p class="role glow reveal">Observability Engineer · Udemy Instructor</p>
+        <p class="pitch reveal">I build the monitoring that tells a bank which service is failing, who owns it and what to do next. My main tools are Splunk Observability Cloud, OpenTelemetry, Cisco ThousandEyes and PRTG.</p>
+        <ul class="facts reveal">
+          <li>${I.school}MBA · Anhalt University of Applied Sciences · 2020</li>
+          <li>${I.pin}Mainz, Germany</li>
+          <li>${I.chat}English, German and French</li>
+        </ul>
+        <div class="actions reveal">
+          <a class="btn solid" href="resume.html">Resume ${I.doc}</a>
+          <a class="btn" href="projects.html">Projects ${I.arrow}</a>
+        </div>
+      </div>
+    </div>
+    <a class="down" href="#roles" aria-label="Scroll down">${I.down}</a>
+  </section>
+
+  <section class="roles" id="roles">
+    <h2>Experience</h2>
+    <div class="stage" id="stage">
+      ${card('2022', 'Uffective', 'Data Engineer | Early 2022')}
+      ${card('2022', 'Accenture', 'Observability Engineer | 2022 to 2024')}
+      ${card('2024', 'Grenke AG', 'Observability Engineer | 2024 to today')}
+      ${card(I.play, 'Udemy', 'Instructor | Splunk Observability Cloud')}
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="reveal">
+      <h2>My Latest Course</h2>
+      <a class="feature glow" href="projects.html#udemy-course">${I.play}<span>Splunk Observability Cloud</span><strong>Synthetics and RUM Basics</strong></a>
+      <p class="handle"><a class="more" href="projects.html#udemy-course">On Udemy, about the course ${I.arrow}</a></p>
+      <h2 class="next">What I Work With</h2>
+      <ul class="tools">${['Splunk Observability Cloud', 'OpenTelemetry', 'Cisco ThousandEyes', 'PRTG', 'Splunk ITSI', 'Splunk Enterprise', 'Datadog', 'Prometheus', 'Grafana', 'Kubernetes', 'OpenShift', 'Azure', 'AWS', 'Terraform', 'Ansible'].map((t) => `<li class="pill">${t}</li>`).join('')}</ul>
+    </div>
+    <div class="reveal">
+      <h2>What I've Been Up To</h2>
+      ${posts.map((p, i) => `<article class="note${i ? ' side' : ''}">
+        ${postImg(p)}
+        <div><span class="pill">${DATE}</span>
+        <h3><a href="posts.html#${p.id}">${p.title}</a></h3>
+        <p>${i ? p.text.split('. ').slice(0, 2).join('. ') + '.' : p.text}</p></div>
+      </article>`).join('\n      ')}
+      <p class="center"><a class="btn" href="posts.html">See all posts ${I.arrow}</a></p>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2>Projects</h2>${P.otel}${P.outage}${P.alerts}
+    <p class="center"><a class="btn" href="projects.html">See all projects ${I.arrow}</a></p>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="panel reveal">
+      <h2>Talk about monitoring?</h2>
+      <p>Write to me in English, German or French.</p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:${MAIL}">${I.mail} Email</a>
+        <a class="btn" href="https://github.com/ttanlaka">${I.github} GitHub</a>
+        <a class="btn" href="resume.html">${I.doc} Resume</a>
+      </div>
+    </div>
+  </section>`.replaceAll('href="#cosmars"', 'href="projects.html#cosmars"'),
+});
+
+/* ---------- Projects page ---------- */
+page({
+  file: 'projects.html',
+  title: 'Projects | Leo Tanlaka',
+  description: 'Observability projects by Leo Tanlaka: OpenTelemetry, PRTG, alerting labs you can try, and the COSMARS app.',
+  body: `
+  <section class="intro"><h1>Projects</h1>
+    <p>Monitoring work from my job, labs you can try in the browser, and things I build in my own time.</p>
+    <p>Each one says how far it has got.</p></section>
+  <section class="projects">${P.otel}${P.outage}${P.alerts}${P.budget}${P.collector}${P.prtg}${P.ai}${P.course}${P.cosmars}${P.site}
+  </section>
+  <section class="contact"><div class="panel reveal">
+    <h2>How I work</h2>
+    <p>An alarm is only useful if someone knows what to do with it. Every alert I build should reach the right person, say what is wrong and lead to a <span class="glow">fix that lasts</span>.</p>
+    <p class="chain">Detect → Notify → Diagnose → Fix → Prevent</p>
+    <p>After an incident, the finding becomes permanent detection, so the same problem is caught earlier next time.</p>
+  </div></section>`,
+});
+
+/* ---------- Posts page ---------- */
+page({
+  file: 'posts.html',
+  title: 'Posts | Leo Tanlaka',
+  description: 'Short notes by Leo Tanlaka on alert noise, error budgets and monitoring.',
+  body: `
+  <section class="intro"><h1>Posts</h1><p>Short notes on monitoring, each with something you can try.</p></section>
+  <section class="posts">
+    ${posts.map((p) => `<article class="post reveal" id="${p.id}">
+      ${postImg(p)}
+      <span class="pill">${DATE}</span>
+      <h2>${p.title}</h2>
+      <p>${p.text}</p>
+      ${more(p.link, 'Try it yourself')}
+    </article>`).join('\n    ')}
+  </section>`,
+});
+
+/* ---------- Contact card ---------- */
+page({
+  file: 'contact.html', bare: true,
+  title: 'Leo Tanlaka · Contact',
+  description: 'Contact Leo Tanlaka, observability engineer in Mainz, Germany.',
+  body: `
+  <section class="vcard panel reveal">
+    <img src="assets/leo-tanlaka.jpg" width="716" height="716" alt="Portrait of Leo Tanlaka">
+    <h1>Leo Tanlaka</h1>
+    <p class="job-line">Observability Engineer · Udemy Instructor</p>
+    <p class="motto">Fewer alarms. Better ones.</p>
+    <a class="btn solid" href="index.html">${I.person} About me</a>
+    <div class="pair"><a class="btn" href="mailto:${MAIL}">${I.mail} Email me</a><a class="btn" href="resume.html">${I.doc} Resume</a></div>
+    <h2>Connect with me</h2>
+    <a class="link" href="https://github.com/ttanlaka">${I.github}<span>GitHub<small>github.com/ttanlaka</small></span></a>
+    <a class="link" href="https://cosmars.space">${I.planet}<span>COSMARS<small>cosmars.space</small></span></a>
+    <p class="site"><a href="index.html">ttanlaka.github.io</a></p>
+  </section>`,
+});
+
+/* ---------- Resume ---------- */
+const job = (when, title, org, items) => `
+  <article class="panel win">
+    <header class="glow"><i></i><i></i><i></i><span>${when}</span></header>
+    <div class="job"><h2>${title}</h2><p class="org">${org}</p>
+      <ul>${items.map((t) => `<li>${t}</li>`).join('')}</ul></div>
+  </article>`;
+page({
+  file: 'resume.html',
+  title: 'Resume | Leo Tanlaka',
+  description: 'Experience, certifications and skills of Leo Tanlaka, observability engineer and Udemy instructor in Mainz, Germany.',
+  body: `
+  <section class="intro"><h1><span class="screen">Resume</span><span class="paper">Leo Tanlaka</span></h1>
+    <p class="paper">Observability Engineer · Udemy Instructor<br>Mainz, Germany · ${MAIL} · ttanlaka.github.io</p>
+    <div class="actions center"><a class="btn solid" href="assets/Leo-Tanlaka-Resume.pdf" download>Download PDF ${I.save}</a><a class="btn" href="assets/Leo-Tanlaka-Resume.pdf" target="_blank" rel="noopener">Open in new tab ${I.out}</a></div></section>
+  <section class="resume">
+  <p class="summary">Observability and monitoring engineer with production experience across web and cloud environments. I set up monitoring from scratch, validate data quality and help teams build monitoring that holds up in production.</p>
+${job('2024-07 to today', 'Observability Engineer', 'Grenke AG, Baden-Baden', [
+    'Run Splunk Observability Cloud for banking and leasing services: OpenTelemetry instrumentation, tracing, real user monitoring, synthetic checks and detectors.',
+    'Rolled out OpenTelemetry collectors on production servers, sending telemetry to Splunk.',
+    'Use Cisco ThousandEyes to show whether a slowdown sits with the user, the internet provider, a SaaS vendor or an internal service.',
+    'Improved and maintain the whole PRTG environment: completed the platform upgrade, standardised email notifications and removed duplicate alarms.',
+    'Started connecting PRTG to an AI platform through its REST API and the Model Context Protocol.',
+    'Model services in Splunk ITSI so responders see business impact instead of isolated alarms.',
+    'Act as escalation point in major incidents, then turn each finding into permanent detection.',
+    'Train new colleagues and interns until they use the tools on their own.'])}
+${job('Online course', 'Instructor', 'Udemy', [
+    'Created the course "Splunk Observability Cloud: Synthetics and RUM Basics".',
+    'Teach a practical, hands-on approach based on the kinds of issues engineers meet in real projects.'])}
+${job('2022-06 to 2024-06', 'Observability Engineer', 'Accenture, Frankfurt', [
+    'Built and ran observability for client production platforms on Splunk Observability Cloud, Splunk Enterprise and Splunk Cloud.',
+    'Standardised instrumentation on OpenTelemetry across Kubernetes and OpenShift, so new services were observable from day one.',
+    'Managed monitoring configuration as code, with validation and deployment through Azure Pipelines.',
+    'Defined the SLIs, dashboards and alerts used in daily service reviews and incident triage.'])}
+${job('2022-01 to 2022-06', 'Data Engineer', 'Uffective GmbH, Neuss', [
+    'Built Tableau dashboards that replaced manual project reporting, and optimised the SQL and data models behind them.'])}
+${job('Own project', 'Monitoring COSMARS with OpenTelemetry', 'cosmars.space', [
+    'Added server tracing, three service level objectives, burn rate alerts and runbooks to my own live app. It runs locally with test traffic; production is the next step.'])}
+  <article class="panel win">
+    <header class="glow"><i></i><i></i><i></i><span>Skills</span></header>
+    <dl class="job kit">
+      <div><dt>Certifications</dt><dd>Splunk Observability Cloud, Splunk Enterprise Certified Admin, Splunk IT Service Intelligence, Splunk Core Certified User, Datadog, Cribl, Site Reliability Engineer, Professional Scrum</dd></div>
+      <div><dt>Core platforms</dt><dd>Splunk Observability Cloud, Splunk Cloud, Splunk Enterprise, Splunk ITSI, Cisco ThousandEyes, PRTG Network Monitor</dd></div>
+      <div><dt>PRTG</dt><dd>Sensors, remote probes, failover cluster and the PRTG API, from single sites to environments with thousands of devices</dd></div>
+      <div><dt>Telemetry</dt><dd>OpenTelemetry, logs, metrics, traces, APM, real user and synthetic monitoring, SPL, PromQL, SLO design</dd></div>
+      <div><dt>Also used</dt><dd>Grafana, Prometheus, Elastic Stack, Datadog, Jaeger, Cribl</dd></div>
+      <div><dt>Cloud and platform</dt><dd>Azure, AWS, Kubernetes, OpenShift, Docker, Linux, Terraform, Ansible, Argo CD, Azure DevOps</dd></div>
+      <div><dt>Languages</dt><dd>English (native), German (fluent, C1), French (business fluent)</dd></div>
+      <div><dt>Education</dt><dd>MBA, Anhalt University of Applied Sciences, 2020<br>BSc Sociology, University of Buea, Cameroon, 2013</dd></div>
+    </dl>
+  </article>
+  </section>`,
+});
+console.log('Wrote index, projects, posts, contact and resume.');

@@ -263,33 +263,93 @@
     drawAlerts();
   }
 
-  if ($('slo')) startLabs();
+  // Redraw a chart whenever its box changes width.
+  function keepDrawn(host, draw) {
+    let width = 0;
+    new ResizeObserver(() => {
+      if (host.clientWidth !== width) { width = host.clientWidth; draw(); }
+    }).observe(host);
+    draw();
+  }
+  if ($('budget-chart')) {
+    ['slo', 'err', 'dur'].forEach((id) => $(id).addEventListener('input', drawBudget));
+    keepDrawn($('budget-chart'), drawBudget);
+  }
+  if ($('alert-chart')) {
+    ['thr', 'hold', 'group'].forEach((id) => $(id).addEventListener('input', drawAlerts));
+    $('p-noisy').addEventListener('click', () => setRule(340, 1, 0));
+    $('p-tuned').addEventListener('click', () => setRule(380, 5, 30));
+    $('p-day').addEventListener('click', () => { day = makeDay(++seed); drawAlerts(); });
+    keepDrawn($('alert-chart'), drawAlerts);
+  }
 
-  function startLabs() {
-  ['slo', 'err', 'dur'].forEach((id) => $(id).addEventListener('input', drawBudget));
-  ['thr', 'hold', 'group'].forEach((id) => $(id).addEventListener('input', drawAlerts));
-  $('p-noisy').addEventListener('click', () => setRule(340, 1, 0));
-  $('p-tuned').addEventListener('click', () => setRule(380, 5, 30));
-  $('p-day').addEventListener('click', () => { day = makeDay(++seed); drawAlerts(); });
+  /* ---------- Load balancer outage lab ---------- */
+  const SERVICES = [{ name: 'Web', servers: ['web-1', 'web-2'] }, { name: 'API', servers: ['api-1', 'api-2'] }];
 
-  let width = 0;
-  new ResizeObserver(() => {
-    const w = $('budget-chart').clientWidth;
-    if (w !== width) { width = w; drawBudget(); drawAlerts(); }
-  }).observe($('budget-chart'));
-  drawBudget();
-  drawAlerts();
+  function outage(broken) {
+    const lb = broken.has('lb'), plain = [], smart = [], state = { lb: lb ? 'DOWN' : 'UP' };
+    if (lb) {
+      plain.push('Load balancer: no answer');
+      smart.push('PAGE: Load balancer is down. Web and API are offline.');
+    }
+    SERVICES.forEach((s) => {
+      const failed = s.servers.filter((n) => broken.has(n));
+      s.servers.forEach((n) => {
+        // Behind a dead load balancer a healthy server cannot be checked, so its sensors fail as well.
+        state[n] = broken.has(n) ? 'DOWN' : lb ? 'NO DATA' : 'UP';
+        if (state[n] !== 'UP') plain.push(n + ': ping failed', n + ': pool member down');
+      });
+      const off = lb || failed.length === s.servers.length;
+      state[s.name] = off ? 'DOWN' : failed.length ? 'AT RISK' : 'UP';
+      if (off) plain.push(s.name + ' service: down');
+      if (lb) return;
+      if (off) smart.push('PAGE: ' + s.name + ' service is offline. ' + failed.join(' and ') + ' both failed.');
+      else if (failed.length) smart.push('TICKET: ' + failed[0] + ' is down. ' + s.name + ' still runs on ' + s.servers.find((n) => !broken.has(n)) + '.');
+    });
+    return { state, plain, smart };
+  }
 
+  if ($('topo')) {
+    let broken = new Set(['lb']);
+    const fill = (id, lines) => $(id).replaceChildren(...(lines.length ? lines : ['No emails']).map((text) => {
+      const li = document.createElement('li'); li.textContent = text; return li;
+    }));
+    const draw = () => {
+      const r = outage(broken);
+      $('topo').querySelectorAll('.n').forEach((n) => {
+        const s = r.state[n.dataset.node || n.dataset.svc];
+        n.dataset.state = s;
+        n.querySelector('b').textContent = s;
+        if (n.dataset.node) n.setAttribute('aria-pressed', String(broken.has(n.dataset.node)));
+      });
+      $('o-plain').textContent = r.plain.length;
+      $('o-smart').textContent = r.smart.length;
+      fill('o-plain-list', r.plain);
+      fill('o-smart-list', r.smart);
+    };
+    $('topo').addEventListener('click', (e) => {
+      const n = e.target.closest('[data-node]');
+      if (!n) return;
+      if (!broken.delete(n.dataset.node)) broken.add(n.dataset.node);
+      draw();
+    });
+    document.querySelectorAll('[data-break]').forEach((b) => b.addEventListener('click', () => {
+      broken = new Set(b.dataset.break.split(' ').filter(Boolean));
+      draw();
+    }));
+    draw();
+  }
+
+  /* ---------- Open and close a lab ---------- */
   document.querySelectorAll('.try').forEach((b) => {
-    const lab = $(b.getAttribute('aria-controls'));
+    const lab = $(b.getAttribute('aria-controls')), label = b.textContent;
     lab.hidden = true;
     b.addEventListener('click', () => {
       lab.hidden = !lab.hidden;
       b.setAttribute('aria-expanded', String(!lab.hidden));
-      b.textContent = lab.hidden ? 'Try it ▸' : 'Close ▾';
+      b.textContent = lab.hidden ? label : 'Close ▾';
     });
   });
-  }
 
   /* ---------- Falling letters ---------- */
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -313,8 +373,10 @@
       });
     }
     size();
-    addEventListener('resize', size);
-    if (calm) { for (let i = 0; i < 14; i++) step(); return; }
+    // With reduced motion the letters stand still, spread over the whole screen.
+    const still = () => { drops = drops.map(() => Math.floor(Math.random() * c.height / CELL)); for (let i = 0; i < 14; i++) step(); };
+    addEventListener('resize', () => { size(); if (calm) still(); });
+    if (calm) { still(); return; }
     requestAnimationFrame(function tick(t) {
       if (t - last > 70) { last = t; step(); }
       requestAnimationFrame(tick);
@@ -333,21 +395,26 @@
 
   /* ---------- Mobile menu ---------- */
   const menu = document.querySelector('.menu'), nav = $('nav');
+  if (menu) {
   const toggle = (open) => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); };
   menu.addEventListener('click', () => toggle(!nav.classList.contains('open')));
   nav.addEventListener('click', () => toggle(false));
+  }
 
   /* ---------- Role carousel ---------- */
   const stage = $('stage');
   if (stage) {
+    const first = stage.children.length;
+    [...stage.children].forEach((c) => { const copy = c.cloneNode(true); copy.tabIndex = -1; copy.setAttribute('aria-hidden', 'true'); stage.append(copy); });
     const cards = [...stage.children], n = cards.length;
-    let middle = 3, paused = false;
+    let middle = first - 2, paused = false;
     const place = () => cards.forEach((card, i) => {
       let off = (i - middle + n) % n;
       if (off > n / 2) off -= n;
       const gap = Math.min(290, Math.max(210, stage.clientWidth / 4.4));
-      card.style.transform = `translate(${off * gap}px, ${Math.abs(off) * 22}px) scale(${1 - Math.abs(off) * 0.2})`;
-      card.style.opacity = [1, 0.6, 0.25][Math.abs(off)];
+      card.style.transform = `translate(${off * gap}px, ${Math.abs(off) * 22}px) scale(${1 - Math.min(3, Math.abs(off)) * 0.2})`;
+      card.style.opacity = [1, 0.6, 0.25][Math.abs(off)] || 0;
+      card.style.visibility = Math.abs(off) > 2 ? 'hidden' : 'visible';
       card.style.zIndex = 3 - Math.abs(off);
       card.setAttribute('aria-current', String(off === 0));
     });
