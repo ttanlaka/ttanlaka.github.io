@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Leo Tanlaka</title>
-<meta name="description" content="Observability projects by Leo Tanlaka: OpenTelemetry, PRTG, alerting labs you can try, and the COSMARS app.">
+<meta name="description" content="Observability projects by Leo Tanlaka: OpenTelemetry, open source PRTG tools, alerting labs you can try, and the COSMARS app.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://ttanlaka.github.io/projects.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ttanlaka.github.io/projects.html">
 <meta property="og:title" content="Projects | Leo Tanlaka">
-<meta property="og:description" content="Observability projects by Leo Tanlaka: OpenTelemetry, PRTG, alerting labs you can try, and the COSMARS app.">
+<meta property="og:description" content="Observability projects by Leo Tanlaka: OpenTelemetry, open source PRTG tools, alerting labs you can try, and the COSMARS app.">
 <meta property="og:image" content="https://ttanlaka.github.io/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -62,6 +62,32 @@
           <p class="about">My own live app as an observability project. Every server request becomes a trace, three service targets show whether users are being served well, and two burn rate alerts each link to a runbook. To test it I stopped the database, and the API alert fired after 2 minutes 52 seconds. IP addresses, cookies and full web addresses never leave the server.</p>
           <p class="status">Status: runs on my own computer with test traffic. Production is the next step.</p>
           <div class="actions"><a class="more" href="#cosmars">See the app <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a></div>
+        </div>
+      </div>
+    </article>
+    <article class="panel win  reveal" id="insights-for-prtg">
+      <header class="glow"><i></i><i></i><i></i><span>insights-for-prtg</span></header>
+      <div class="row">
+        <div class="media"><button class="clip" type="button" aria-label="Pause or play the recording of Insights for PRTG: a year of failures plays on a map, then causes, services and disk forecast"><video src="assets/demo-insights.mp4?v=eaeca678" poster="assets/demo-insights.jpg?v=bb176da9" width="1280" height="720" muted loop playsinline preload="none"></video></button><p class="cap under">The app with made-up sample data: a year of failures on the map, then causes, services and the disk forecast.</p></div>
+        <div>
+          <h3>Insights for PRTG</h3>
+          <p class="tags">PRTG · React · TypeScript · Tailwind · PowerShell</p>
+          <p class="about">PRTG tells you what is down. This open source Windows app shows the few causes behind most alarms, what the downtime cost, which disk fills up next and when PRTG saw nothing at all. Every error is explained in plain words, and a report for managers is one click away. It only reads from PRTG, and the data stays on your PC.</p>
+          <p class="status">Status: early version, tested with sample data and a simulated PRTG server.</p>
+          <div class="actions"><a class="btn" href="https://github.com/ttanlaka/insights-for-prtg/releases/latest">Download ▸</a><a class="btn" href="https://github.com/ttanlaka/insights-for-prtg">See the code ▸</a></div>
+        </div>
+      </div>
+    </article>
+    <article class="panel win  reveal" id="prtg-alert-noise">
+      <header class="glow"><i></i><i></i><i></i><span>prtg-alert-noise</span></header>
+      <div class="row">
+        <div class="media"><button class="clip" type="button" aria-label="Pause or play the recording of a PRTG alert noise report"><video src="assets/demo-alert-noise.mp4?v=d12112fc" poster="assets/demo-alert-noise.jpg?v=603f783b" width="1280" height="720" muted loop playsinline preload="none"></video></button><p class="cap under">A report from made-up sample data: 355 alarm emails could have been 43.</p></div>
+        <div>
+          <h3>PRTG Alert Noise</h3>
+          <p class="tags">PRTG · Alert noise · Dependencies · PowerShell</p>
+          <p class="about">When a router fails, PRTG can send an alarm for every sensor behind it. This open source script reads the alarm history, replays it with better settings and lists which dependencies and waiting times would have stopped the unnecessary emails.</p>
+          <p class="status">Status: early version. It has run on one small PRTG server.</p>
+          <div class="actions"><a class="btn" href="https://github.com/ttanlaka/prtg-alert-noise">See the code ▸</a></div>
         </div>
       </div>
     </article>
