@@ -275,8 +275,8 @@ P.insights = win({
   title: 'Insights for PRTG',
   tags: 'PRTG · React · TypeScript · Tailwind · PowerShell',
   text: 'PRTG tells you what is down. This open source Windows app shows the few causes behind most alarms, what the downtime cost, which disk fills up next and when PRTG saw nothing at all. Every error is explained in plain words, and a report for managers is one click away. It only reads from PRTG, and the data stays on your PC.',
-  status: 'early version, tested with sample data and a simulated PRTG server.',
-  actions: '<a class="btn" href="https://github.com/ttanlaka/insights-for-prtg/releases/latest">Download ▸</a><a class="btn" href="https://github.com/ttanlaka/insights-for-prtg">See the code ▸</a>',
+  status: 'early version, tested with sample data and a simulated PRTG server. The live demo uses made-up data and already shows the next version.',
+  actions: '<a class="btn" href="insights/">Try the live demo ▸</a><a class="btn" href="https://github.com/ttanlaka/insights-for-prtg/releases/latest">Download ▸</a><a class="btn" href="https://github.com/ttanlaka/insights-for-prtg">See the code ▸</a>',
 });
 
 P.noise = win({
