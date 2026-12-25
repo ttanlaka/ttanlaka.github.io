@@ -7,7 +7,7 @@
 <meta name="description" content="Short notes by Leo Tanlaka on alert noise, error budgets and monitoring.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5'/%3E%3Cpath d='M2 13h5l3-8 4 14 3-6h5' fill='none' stroke='%231fd62c' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=0433bfaa">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -35,21 +35,21 @@
   <section class="intro"><h1>Posts</h1><p>Short notes on monitoring, each with something you can try.</p></section>
   <section class="posts">
     <article class="post reveal" id="one-outage-one-email">
-      <img src="assets/lab-outage.jpg" width="900" height="506" loading="lazy" alt="Outage lab with a failed load balancer">
+      <img src="assets/lab-outage.jpg?v=33afecf7" width="900" height="506" loading="lazy" alt="Outage lab with a failed load balancer">
       <span class="pill">Dec 25, 2026</span>
       <h2>One outage should send one email</h2>
       <p>When a load balancer goes down, every sensor behind it goes red too. I built a small lab with eleven sensors to show what that does to an inbox. One failed load balancer sends eleven emails. With sensor dependencies it sends one, and that one names the cause. It also treats a single failed server differently: if the service still runs on the second one, it can wait until morning.</p>
       <a class="more" href="projects.html#outage-lab">Try it yourself <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
     </article>
     <article class="post reveal" id="fewer-pages">
-      <img src="assets/lab-alerts.jpg" width="900" height="506" loading="lazy" alt="Alert tuning lab with a simulated day of response times">
+      <img src="assets/lab-alerts.jpg?v=8682f8e6" width="900" height="506" loading="lazy" alt="Alert tuning lab with a simulated day of response times">
       <span class="pill">Dec 25, 2026</span>
       <h2>Fewer pages, same incidents</h2>
       <p>I simulated 300 days, each with three real incidents and plenty of harmless spikes, and ran two alert rules over them. The noisy rule sent about 30 pages a day. The tuned rule waits five minutes and groups repeats, and sent about 3. It still caught all three incidents on 295 of the 300 days. The price is a slower first alert.</p>
       <a class="more" href="projects.html#alert-tuning">Try it yourself <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
     </article>
     <article class="post reveal" id="error-budget">
-      <img src="assets/lab-budget.jpg" width="900" height="506" loading="lazy" alt="Error budget lab showing the budget left during an incident">
+      <img src="assets/lab-budget.jpg?v=aa3278d6" width="900" height="506" loading="lazy" alt="Error budget lab showing the budget left during an incident">
       <span class="pill">Dec 25, 2026</span>
       <h2>How fast does an error budget burn?</h2>
       <p>Two percent of requests failing does not sound dramatic. With a 99.9% target it burns the budget twenty times too fast, and a whole month of allowed failures is gone in 36 hours. A burn rate alert notices after 43 minutes. I built a lab where you can change the target, the failure rate and the length of the incident.</p>
@@ -57,6 +57,6 @@
     </article>
   </section>
 </main>
-<script src="app.js"></script>
+<script src="app.js?v=27322ab8"></script>
 </body>
 </html>

@@ -1,6 +1,11 @@
 // Writes the five pages of the site. Edit the text here, then run: node build.js
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
+
+// Adds a short code made from a file's content to its address, so browsers fetch it again when it changes.
+const stamp = (html) => html.replace(/(src|href)="(styles\.css|app\.js|assets\/[^"?#]+)"/g, (_, attr, file) =>
+  `${attr}="${file}?v=${crypto.createHash('sha1').update(fs.readFileSync(path.join(__dirname, file))).digest('hex').slice(0, 8)}"`);
 
 /* ---------- Shared pieces ---------- */
 const svg = (d, extra = '') => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"${extra}>${d}</svg>`;
@@ -41,7 +46,7 @@ function page({ file, title, description, body, home = false, bare = false }) {
     <a href="mailto:${MAIL}" aria-label="Email">${I.mail}</a>
   </div>
 </header>`;
-  fs.writeFileSync(path.join(__dirname, file), `<!DOCTYPE html>
+  fs.writeFileSync(path.join(__dirname, file), stamp(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -63,7 +68,7 @@ ${body}
 <script src="app.js"></script>
 </body>
 </html>
-`);
+`));
 }
 
 const more = (href, text = 'Read more') => `<a class="more" href="${href}">${text} ${I.arrow}</a>`;
