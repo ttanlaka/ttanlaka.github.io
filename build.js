@@ -271,22 +271,12 @@ P.ai = win({
 
 P.insights = win({
   id: 'insights-for-prtg',
-  media: film(movie('demo-insights', 'recording of Insights for PRTG: a year of failures plays on a map, then causes, services and disk forecast', 1280, 720), 'The app with made-up sample data: a year of failures on the map, then causes, services and the disk forecast.'),
+  media: film(movie('demo-insights', 'recording of Insights for PRTG: the home page, a year of failures on the timeline, then alarm emails sorted by the fix that would have stopped them', 1280, 720), 'The app with made-up sample data: the home page, a year on the timeline, and 979 alarm emails that could have been 361.'),
   title: 'Insights for PRTG',
-  tags: 'PRTG · React · TypeScript · Tailwind · PowerShell',
-  text: 'PRTG tells you what is down. This open source Windows app shows the few causes behind most alarms, what the downtime cost, which disk fills up next and when PRTG saw nothing at all. Every error is explained in plain words, and a report for managers is one click away. It only reads from PRTG, and the data stays on your PC.',
-  status: 'early version, tested with sample data and a simulated PRTG server. The live demo uses made-up data and already shows the next version.',
+  tags: 'PRTG · Alert noise · React · TypeScript · PowerShell',
+  text: 'PRTG tells you what is down. This open source Windows app shows the few causes behind most alarms, what the downtime cost and which disk fills up next. It also replays the alarm history and shows which dependencies and waiting times would have stopped the unnecessary emails. Every error is explained in plain words, and a report for managers is one click away. It only reads from PRTG, and the data stays on your PC.',
+  status: 'early version, tested with sample data, a simulated PRTG server and the log of one small real one. The live demo uses made-up data.',
   actions: '<a class="btn" href="insights/">Try the live demo ▸</a><a class="btn" href="https://github.com/ttanlaka/insights-for-prtg/releases/latest">Download ▸</a><a class="btn" href="https://github.com/ttanlaka/insights-for-prtg">See the code ▸</a>',
-});
-
-P.noise = win({
-  id: 'prtg-alert-noise',
-  media: film(movie('demo-alert-noise', 'recording of a PRTG alert noise report', 1280, 720), 'A report from made-up sample data: 355 alarm emails could have been 43.'),
-  title: 'PRTG Alert Noise',
-  tags: 'PRTG · Alert noise · Dependencies · PowerShell',
-  text: 'When a router fails, PRTG can send an alarm for every sensor behind it. This open source script reads the alarm history, replays it with better settings and lists which dependencies and waiting times would have stopped the unnecessary emails.',
-  status: 'early version. It has run on one small PRTG server.',
-  actions: '<a class="btn" href="https://github.com/ttanlaka/prtg-alert-noise">See the code ▸</a>',
 });
 
 P.course = win({
@@ -412,7 +402,7 @@ page({
   <section class="intro"><h1>Projects</h1>
     <p>Monitoring work from my job, labs you can try in the browser, and things I build in my own time.</p>
     <p>Each one says how far it has got.</p></section>
-  <section class="projects">${P.otel}${P.insights}${P.noise}${P.outage}${P.alerts}${P.budget}${P.collector}${P.course}${P.game}${P.prtg}${P.ai}${P.cosmars}
+  <section class="projects">${P.otel}${P.insights}${P.outage}${P.alerts}${P.budget}${P.collector}${P.course}${P.game}${P.prtg}${P.ai}${P.cosmars}
   </section>
   <section class="contact"><div class="panel reveal">
     <h2>How I work</h2>
