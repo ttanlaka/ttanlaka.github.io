@@ -87,15 +87,6 @@ h1 { font-size: clamp(42px, 6.5vw, 83px); line-height: 1.05; }
 /* Two columns with one glowing top edge */
 .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 60px; padding: 30px 28px 48px; border-top: 2px solid var(--main); border-radius: 10px; background: #010101; }
 .split h2 { font-size: 40px; margin-bottom: 28px; }
-.trace { padding: 24px; border-radius: 16px; border-width: 1px; }
-.trace-note { margin-top: 14px; font-size: 15px; color: var(--main); }
-.span { display: grid; grid-template-columns: minmax(110px, 170px) minmax(0, 1fr) 70px; gap: 14px; align-items: center; min-height: 38px; font-size: 15px; border-top: 1px solid var(--dim); }
-.span:first-child { border-top: 0; }
-.span .track { position: relative; height: 12px; }
-.span .bar { position: absolute; top: 0; height: 12px; min-width: 3px; border-radius: 0 4px 4px 0; background: var(--main); box-shadow: var(--glow); }
-.span.root .bar { background: #fff; box-shadow: none; }
-.span .ms { text-align: right; }
-.span .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pill { display: inline-block; padding: 0 12px; border: 1px solid var(--main); border-radius: 999px; color: var(--main); font-size: 14px; line-height: 26px; }
 .skills li + li { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--dim); }
 .skills p { margin-top: 8px; }
@@ -129,6 +120,10 @@ h1 { font-size: clamp(42px, 6.5vw, 83px); line-height: 1.05; }
 .pipe { margin-top: 14px; color: var(--main); }
 .mini { margin-top: 8px; font-size: 14px; }
 .mini td:last-child, .mini th:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+
+.flow { display: grid; place-items: center; align-content: center; gap: 4px; min-height: 230px; }
+.flow span { width: 76%; padding: 7px 12px; border: 1px solid var(--main); border-radius: 8px; text-align: center; color: var(--main); font-size: 16px; line-height: 1.4; }
+.flow b { color: var(--main); font-weight: 400; line-height: 1.2; }
 
 .topo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 8px; margin-top: 12px; }
 .n { position: relative; padding: 7px 4px; border: 1px solid var(--main); border-radius: 8px; background: #000; color: var(--text); font: 14px/1.35 var(--mono); text-align: center; }
@@ -291,7 +286,6 @@ td.fires { color: var(--critical); }
   .js .top nav.open { display: block; }
   .js .top nav ul { flex-direction: column; gap: 14px; }
   .top ul { gap: 14px; }
-  .span { grid-template-columns: 104px minmax(0, 1fr) 58px; gap: 10px; font-size: 14px; }
   .trace { padding: 16px; }
   .rules th:nth-child(2), .rules td:nth-child(2) { display: none; }
   table { font-size: 14px; }

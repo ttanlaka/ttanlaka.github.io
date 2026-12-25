@@ -26,7 +26,6 @@ const I = {
   play: svg('<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 8l5 3-5 3zM8 21h8"/>'),
   github: '<svg class="icon solid-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.360.09 2 .27c1.530-1.040 2.200-.82 2.200-.82.44 1.100.16 1.920.08 2.120.51.56.82 1.270.82 2.150 0 3.070-1.870 3.750-3.650 3.950.29.25.54.73.54 1.480 0 1.070-.01 1.930-.01 2.200 0 .21.15.46.55.38A8.010 8.010 0 0016 8c0-4.420-3.580-8-8-8z"/></svg>',
 };
-const CONSULTING = 'https://gotelemetry.de/';
 const MAIL = 'tanlakaleo@yahoo.com';
 
 function page({ file, title, description, body, home = false, bare = false }) {
@@ -91,15 +90,14 @@ function win({ id, dot = '', media, title, tags, text, status = '', actions = ''
 }
 const path4 = (...steps) => `<span class="chain">${steps.join(' → ')}</span>`;
 const film = (video, caption) => `<div class="media">${video}<p class="cap under">${caption}</p></div>`;
-const states = (video, rows) => `<div class="media">${video}<ul class="checks">${rows.map(([a, b]) => `<li><strong>${a}</strong> ${b}</li>`).join('')}</ul></div>`;
+const flow = (...steps) => `<div class="media flow">${steps.map((s) => `<span>${s}</span>`).join('<b aria-hidden="true">↓</b>')}</div>`;
+const states = (rows) => `<div class="media"><ul class="checks">${rows.map(([a, b]) => `<li><strong>${a}</strong> ${b}</li>`).join('')}</ul></div>`;
 
 /* ---------- Moving pictures ---------- */
 const movie = (file, name, w, h) => `<button class="clip" type="button" aria-label="Pause or play the ${name}"><video src="assets/${file}.mp4" poster="assets/${file}.jpg" width="${w}" height="${h}" muted loop playsinline preload="none"></video></button>`;
 const clip = movie('cosmars-loop', 'COSMARS clip', 960, 540);
 const grafana = movie('cosmars-grafana', 'Grafana recording: the database stops, error budgets turn red, alerts fire, then the burn rate falls again', 1280, 720);
 const traceClip = movie('demo-trace', 'recording of a real trace in Grafana', 1280, 720);
-const mcpClip = movie('demo-mcp', 'recording of the MCP demo', 1280, 720);
-const prtgClip = movie('demo-prtg', 'recording of gotelemetry.de', 1280, 720);
 
 /* ---------- Udemy course ---------- */
 const COURSE = 'https://www.udemy.com/course/splunk-observability-cloud-synthetics-and-rum-basics/';
@@ -234,7 +232,7 @@ P.collector = win({
 P.prtg = win({
   id: 'prtg-platform',
   dot: 'amber',
-  media: states(prtgClip + '<p class="cap under">My PRTG consulting site. The work below was done in a company network, so I do not show its screens.</p>', [
+  media: states([
     ['Platform upgrade', 'Completed, with backups and snapshots'],
     ['Standard email notifications', 'Implemented and tested'],
     ['Separate production and test monitoring', 'Designed'],
@@ -244,18 +242,16 @@ P.prtg = win({
   title: 'PRTG Platform Engineering',
   tags: 'PRTG · SNMP · SMTP · Citrix ADC',
   text: 'I run PRTG day to day, from single sites to environments with thousands of devices. This work makes the platform easier to trust: up to date, clearly structured, and with alerts that arrive the same way every time.',
-  actions: `<a class="btn" href="${CONSULTING}">PRTG consulting ▸</a>`,
 });
 
 P.ai = win({
   id: 'ai-monitoring',
   dot: 'amber',
-  media: film(mcpClip, 'My own small demo with made-up sensors. The MCP server is real and speaks the PRTG API. A script stands in for the AI assistant.'),
+  media: flow('PRTG', 'REST API', 'MCP server', 'AI assistant'),
   title: 'AI-Assisted Infrastructure Monitoring',
   tags: 'PRTG · REST API · MCP · AI',
-  text: 'Connecting PRTG to an AI platform through its REST API and the Model Context Protocol. The goal is to ask about the state of the infrastructure in plain language.' + path4('PRTG', 'REST API', 'MCP', 'AI'),
+  text: 'Connecting PRTG to an AI platform through its REST API and the Model Context Protocol. The goal is to ask about the state of the infrastructure in plain language.',
   status: 'integration started',
-  actions: '<a class="btn" href="https://github.com/ttanlaka/ttanlaka.github.io/tree/main/demos/prtg-mcp">See the demo code ▸</a>',
 });
 
 P.course = win({
@@ -274,15 +270,6 @@ P.cosmars = win({
   tags: 'Next.js · Three.js · Postgres · iOS',
   text: 'An interactive 3D solar system for the web and iPhone that I created and run. The planets sit where they are today, based on NASA JPL data. Follow Apollo 11, 12 and 15 to the Moon, or take short lessons in the Academy. Free, with no ads and no account needed.',
   actions: '<a class="btn" href="https://cosmars.space">Open it ▸</a><a class="btn" href="https://apps.apple.com/app/id6839838333">App Store ▸</a>',
-});
-
-P.site = win({
-  id: 'portfolio-website',
-  media: '<div class="media"><p class="cap" id="trace-title">How this page just loaded for you</p><ol id="trace" aria-labelledby="trace-title"><li>This trace needs JavaScript.</li></ol></div>',
-  title: 'Personal Website',
-  tags: 'HTML · CSS · JavaScript · Git',
-  text: 'This site measures itself. The trace shows each step of this page load, timed in your own browser. The timings are not sent to anyone.',
-  actions: '<a class="btn" href="https://github.com/ttanlaka/ttanlaka.github.io">View the code ▸</a>',
 });
 
 /* ---------- Posts ---------- */
@@ -305,7 +292,7 @@ const card = (tile, name, line) => `<button class="card" type="button"><span cla
 page({
   file: 'index.html', home: true,
   title: 'Leo Tanlaka, Observability Engineer',
-  description: 'Observability engineer and Udemy instructor in Mainz, Germany. Splunk Observability Cloud, OpenTelemetry, ThousandEyes and PRTG, plus PRTG consulting and labs you can try.',
+  description: 'Observability engineer and Udemy instructor in Mainz, Germany. Splunk Observability Cloud, OpenTelemetry, ThousandEyes and PRTG, plus labs you can try.',
   body: `
   <section class="hero" id="about-me">
     <div class="panel">
@@ -320,7 +307,6 @@ page({
           <li>${I.school}MBA · Anhalt University of Applied Sciences · 2020</li>
           <li>${I.pin}Mainz, Germany</li>
           <li>${I.chat}English, German and French</li>
-          <li>${I.pulse}<a href="${CONSULTING}">PRTG consulting · gotelemetry.de</a></li>
         </ul>
         <div class="actions reveal">
           <a class="btn solid" href="resume.html">Resume ${I.doc}</a>
@@ -375,12 +361,10 @@ page({
 
   <section class="contact" id="contact">
     <div class="panel reveal">
-      <h2>Need help with PRTG?</h2>
-      <p>I check, repair and tune PRTG environments at fixed prices: fewer false alarms, no unneeded sensors and stable remote probes. The first 30-minute call is free.</p>
-      <p>For anything else, write to me in English, German or French.</p>
+      <h2>Get in touch</h2>
+      <p>Write to me in English, German or French.</p>
       <div class="actions">
-        <a class="btn solid" href="${CONSULTING}">${I.pulse} PRTG consulting</a>
-        <a class="btn" href="mailto:${MAIL}">${I.mail} Email</a>
+        <a class="btn solid" href="mailto:${MAIL}">${I.mail} Email</a>
         <a class="btn" href="https://github.com/ttanlaka">${I.github} GitHub</a>
         <a class="btn" href="resume.html">${I.doc} Resume</a>
       </div>
@@ -397,7 +381,7 @@ page({
   <section class="intro"><h1>Projects</h1>
     <p>Monitoring work from my job, labs you can try in the browser, and things I build in my own time.</p>
     <p>Each one says how far it has got.</p></section>
-  <section class="projects">${P.otel}${P.outage}${P.alerts}${P.budget}${P.collector}${P.prtg}${P.ai}${P.course}${P.cosmars}${P.site}
+  <section class="projects">${P.otel}${P.outage}${P.alerts}${P.budget}${P.collector}${P.prtg}${P.ai}${P.course}${P.cosmars}
   </section>
   <section class="contact"><div class="panel reveal">
     <h2>How I work</h2>
@@ -439,7 +423,6 @@ page({
     <a class="btn solid" href="index.html">${I.person} About me</a>
     <div class="pair"><a class="btn" href="mailto:${MAIL}">${I.mail} Email me</a><a class="btn" href="resume.html">${I.doc} Resume</a></div>
     <h2>Connect with me</h2>
-    <a class="link" href="${CONSULTING}">${I.pulse}<span>PRTG consulting<small>gotelemetry.de</small></span></a>
     <a class="link" href="https://github.com/ttanlaka">${I.github}<span>GitHub<small>github.com/ttanlaka</small></span></a>
     <a class="link" href="https://cosmars.space">${I.planet}<span>COSMARS<small>cosmars.space</small></span></a>
     <p class="site"><a href="index.html">ttanlaka.github.io</a></p>

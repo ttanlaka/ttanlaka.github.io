@@ -31,7 +31,7 @@
     const set = (v) => { on = v; label(); if (live) live.setAttribute('aria-live', v ? 'off' : 'polite'); };
     set(on);
     host.after(b);
-    b.addEventListener('click', () => { set(!on); if (on) step(n++); else host.getAnimations({ subtree: true }).forEach((a) => a.finish()); });
+    b.addEventListener('click', () => { set(!on); if (on) step(n++); });
     // Any own click, key or slider move inside the project hands over control.
     ['pointerdown', 'keydown'].forEach((type) => win.addEventListener(type, (e) => {
       if (on && !b.contains(e.target) && e.target.closest('button, input, select')) set(false);
@@ -50,42 +50,6 @@
       if (k >= move + wait) { k = 0; part = (part + 1) % plan.length; }
     };
   }
-
-  /* ---------- Trace of this page load ---------- */
-  function drawTrace() {
-    const nav = performance.getEntriesByType('navigation')[0];
-    const list = $('trace');
-    if (!nav || !nav.loadEventEnd) { list.innerHTML = '<li>Your browser does not share load timings.</li>'; return; }
-    const total = nav.loadEventEnd;
-    const rows = [{ label: 'Whole page load', from: 0, to: total, root: true }];
-    const add = (label, from, to) => { if (to > from && from <= total) rows.push({ label, from, to: Math.min(to, total) }); };
-    add('Connect to server', nav.domainLookupStart, nav.connectEnd);
-    add('Wait for server', nav.requestStart, nav.responseStart);
-    add('Download HTML', nav.responseStart, nav.responseEnd);
-    performance.getEntriesByType('resource').forEach((r) => {
-      const file = r.name.split('?')[0].split('/').pop();
-      if (/^(styles\.css|app\.js|leo-tanlaka\.jpg)$/.test(file)) add(file, r.startTime, r.responseEnd);
-    });
-    add('Build the page', nav.responseEnd, nav.domComplete);
-    list.replaceChildren(...rows.map((r) => {
-      const li = document.createElement('li');
-      li.className = 'span' + (r.root ? ' root' : '');
-      const ms = r.to - r.from;
-      li.innerHTML = '<span class="label"></span><span class="track"><span class="bar"></span></span><span class="ms"></span>';
-      li.children[0].textContent = r.label;
-      li.querySelector('.bar').style.left = (r.from / total) * 100 + '%';
-      li.querySelector('.bar').style.width = (ms / total) * 100 + '%';
-      li.children[2].textContent = (ms < 10 ? ms.toFixed(1) : Math.round(ms)) + ' ms';
-      return li;
-    }));
-  }
-  if ($('trace')) window.addEventListener('load', () => setTimeout(() => {
-    drawTrace();
-    const bars = [...$('trace').querySelectorAll('.bar')];
-    if (bars.length) autoplay($('trace'), 5500, () => bars.forEach((b) => b.animate(
-      [{ transform: 'scaleX(0)', transformOrigin: 'left' }, { transform: 'scaleX(1)', transformOrigin: 'left' }],
-      { duration: Math.max(80, parseFloat(b.style.width) * 28), delay: parseFloat(b.style.left) * 28, fill: 'backwards' })));
-  }, 0));
 
   /* ---------- Shared chart frame ---------- */
   function innerWidthOf(host) {
