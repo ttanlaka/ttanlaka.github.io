@@ -20,6 +20,37 @@
     return +(h / 24).toFixed(1) + ' days';
   }
 
+  /* ---------- Labs that play by themselves until someone takes over ---------- */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function autoplay(host, every, step) {
+    const win = host.closest('.win'), b = document.createElement('button');
+    let on = !calm, seen = false, n = 0;
+    b.type = 'button'; b.className = 'auto';
+    const label = () => { b.textContent = on ? '❚❚ Pause demo' : '▶ Play demo'; };
+    const live = win.querySelector('[aria-live]');
+    const set = (v) => { on = v; label(); if (live) live.setAttribute('aria-live', v ? 'off' : 'polite'); };
+    set(on);
+    host.after(b);
+    b.addEventListener('click', () => { set(!on); if (on) step(n++); else host.getAnimations({ subtree: true }).forEach((a) => a.finish()); });
+    // Any own click, key or slider move inside the project hands over control.
+    ['pointerdown', 'keydown'].forEach((type) => win.addEventListener(type, (e) => {
+      if (on && !b.contains(e.target) && e.target.closest('button, input, select')) set(false);
+    }));
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.4 }).observe(host);
+    setInterval(() => { if (on && seen && !document.hidden && !host.matches(':hover')) step(n++); }, every);
+  }
+  // Moves sliders smoothly through a list of [values, steps to get there, steps to wait]
+  function sliders(ids, plan, draw, before) {
+    let part = 0, k = 0, from = null;
+    return () => {
+      const [to, move, wait] = plan[part];
+      if (!k) { if (before) before(part); from = ids.map((id) => +$(id).value); }
+      k++;
+      if (k <= move) { ids.forEach((id, i) => { $(id).value = from[i] + (to[i] - from[i]) * (k / move); }); draw(); }
+      if (k >= move + wait) { k = 0; part = (part + 1) % plan.length; }
+    };
+  }
+
   /* ---------- Trace of this page load ---------- */
   function drawTrace() {
     const nav = performance.getEntriesByType('navigation')[0];
@@ -48,7 +79,13 @@
       return li;
     }));
   }
-  if ($('trace')) window.addEventListener('load', () => setTimeout(drawTrace, 0));
+  if ($('trace')) window.addEventListener('load', () => setTimeout(() => {
+    drawTrace();
+    const bars = [...$('trace').querySelectorAll('.bar')];
+    if (bars.length) autoplay($('trace'), 5500, () => bars.forEach((b) => b.animate(
+      [{ transform: 'scaleX(0)', transformOrigin: 'left' }, { transform: 'scaleX(1)', transformOrigin: 'left' }],
+      { duration: Math.max(80, parseFloat(b.style.width) * 28), delay: parseFloat(b.style.left) * 28, fill: 'backwards' })));
+  }, 0));
 
   /* ---------- Shared chart frame ---------- */
   function innerWidthOf(host) {
@@ -274,6 +311,7 @@
   if ($('budget-chart')) {
     ['slo', 'err', 'dur'].forEach((id) => $(id).addEventListener('input', drawBudget));
     keepDrawn($('budget-chart'), drawBudget);
+    autoplay($('budget-chart'), 90, sliders(['err', 'dur'], [[[1.1, 0.62], 45, 25], [[1.1, 0.35], 30, 25], [[-0.6, 0.9], 50, 25], [[0.3, 0.62], 35, 25]], drawBudget));
   }
   if ($('alert-chart')) {
     ['thr', 'hold', 'group'].forEach((id) => $(id).addEventListener('input', drawAlerts));
@@ -281,6 +319,7 @@
     $('p-tuned').addEventListener('click', () => setRule(380, 5, 30));
     $('p-day').addEventListener('click', () => { day = makeDay(++seed); drawAlerts(); });
     keepDrawn($('alert-chart'), drawAlerts);
+    autoplay($('alert-chart'), 110, sliders(['thr', 'hold', 'group'], [[[380, 5, 30], 40, 30], [[340, 1, 0], 25, 20]], drawAlerts, (part) => { if (!part) day = makeDay(++seed); }));
   }
 
   /* ---------- Load balancer outage lab ---------- */
@@ -338,6 +377,8 @@
       draw();
     }));
     draw();
+    const story = [[], ['web-1'], ['web-1', 'web-2'], ['web-1'], [], ['lb'], ['lb']];
+    autoplay($('topo'), 1900, (n) => { broken = new Set(story[n % story.length]); draw(); });
   }
 
   /* ---------- Open and close a lab ---------- */
@@ -350,8 +391,6 @@
       b.textContent = lab.hidden ? label : 'Close ▾';
     });
   });
-
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- App clips play while they are on screen ---------- */
   const watching = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {

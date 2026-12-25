@@ -66,7 +66,7 @@ ${header}
 <main id="main">
 ${body}
 </main>
-<script src="app.js"></script>
+<script src="app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
 `));
@@ -89,13 +89,17 @@ function win({ id, dot = '', media, title, tags, text, status = '', actions = ''
       </div>${extra}
     </article>`;
 }
-const flow = (...steps) => `<div class="media flow">${steps.map((s) => `<span>${s}</span>`).join('<b aria-hidden="true">↓</b>')}</div>`;
-const states = (rows) => `<div class="media"><ul class="checks">${rows.map(([a, b]) => `<li><strong>${a}</strong> ${b}</li>`).join('')}</ul></div>`;
+const path4 = (...steps) => `<span class="chain">${steps.join(' → ')}</span>`;
+const film = (video, caption) => `<div class="media">${video}<p class="cap under">${caption}</p></div>`;
+const states = (video, rows) => `<div class="media">${video}<ul class="checks">${rows.map(([a, b]) => `<li><strong>${a}</strong> ${b}</li>`).join('')}</ul></div>`;
 
 /* ---------- Moving pictures ---------- */
 const movie = (file, name, w, h) => `<button class="clip" type="button" aria-label="Pause or play the ${name}"><video src="assets/${file}.mp4" poster="assets/${file}.jpg" width="${w}" height="${h}" muted loop playsinline preload="none"></video></button>`;
 const clip = movie('cosmars-loop', 'COSMARS clip', 960, 540);
 const grafana = movie('cosmars-grafana', 'Grafana recording: the database stops, error budgets turn red, alerts fire, then the burn rate falls again', 1280, 720);
+const traceClip = movie('demo-trace', 'recording of a real trace in Grafana', 1280, 720);
+const mcpClip = movie('demo-mcp', 'recording of the MCP demo', 1280, 720);
+const prtgClip = movie('demo-prtg', 'recording of gotelemetry.de', 1280, 720);
 
 /* ---------- Udemy course ---------- */
 const COURSE = 'https://www.udemy.com/course/splunk-observability-cloud-synthetics-and-rum-basics/';
@@ -192,7 +196,7 @@ P.alerts = win({
 
 P.budget = win({
   id: 'error-budget',
-  media: '<figure class="media chart" id="budget-chart"><figcaption>Error budget left, % of the 30-day budget</figcaption></figure>',
+  media: '<div class="media"><figure class="chart" id="budget-chart"><figcaption>Error budget left, % of the 30-day budget</figcaption></figure></div>',
   title: 'Error Budget Lab',
   tags: 'SLO · Burn rate · Alerting · JavaScript',
   text: 'An incident starts and a share of requests fails. See how fast it uses up a 30-day error budget, and which alert would reach the on-call engineer first.',
@@ -220,17 +224,17 @@ P.budget = win({
 
 P.collector = win({
   id: 'otel-rollout',
-  media: flow('Production servers', 'OpenTelemetry Collector', 'Splunk'),
+  media: film(traceClip, 'A real trace from my own test setup, not from my employer: my app sends it through an OpenTelemetry Collector to Grafana Tempo. It shows ten calls to NASA waiting for each other.'),
   title: 'OpenTelemetry Collector Rollout',
   tags: 'OpenTelemetry · Splunk · Production servers',
-  text: 'Collectors on production servers send telemetry to Splunk in one open standard, so teams work from the same data and the format is not tied to one vendor.',
+  text: 'Collectors on production servers send telemetry to Splunk in one open standard, so teams work from the same data and the format is not tied to one vendor.' + path4('Servers', 'Collector', 'Splunk'),
   status: 'deployed',
 });
 
 P.prtg = win({
   id: 'prtg-platform',
   dot: 'amber',
-  media: states([
+  media: states(prtgClip + '<p class="cap under">My PRTG consulting site. The work below was done in a company network, so I do not show its screens.</p>', [
     ['Platform upgrade', 'Completed, with backups and snapshots'],
     ['Standard email notifications', 'Implemented and tested'],
     ['Separate production and test monitoring', 'Designed'],
@@ -246,11 +250,12 @@ P.prtg = win({
 P.ai = win({
   id: 'ai-monitoring',
   dot: 'amber',
-  media: flow('PRTG', 'REST API', 'MCP server', 'AI assistant'),
+  media: film(mcpClip, 'My own small demo with made-up sensors. The MCP server is real and speaks the PRTG API. A script stands in for the AI assistant.'),
   title: 'AI-Assisted Infrastructure Monitoring',
   tags: 'PRTG · REST API · MCP · AI',
-  text: 'Connecting PRTG to an AI platform through its REST API and the Model Context Protocol. The goal is to ask about the state of the infrastructure in plain language.',
+  text: 'Connecting PRTG to an AI platform through its REST API and the Model Context Protocol. The goal is to ask about the state of the infrastructure in plain language.' + path4('PRTG', 'REST API', 'MCP', 'AI'),
   status: 'integration started',
+  actions: '<a class="btn" href="https://github.com/ttanlaka/ttanlaka.github.io/tree/main/demos/prtg-mcp">See the demo code ▸</a>',
 });
 
 P.course = win({

@@ -7,7 +7,7 @@
 <meta name="description" content="Observability projects by Leo Tanlaka: OpenTelemetry, PRTG, alerting labs you can try, and the COSMARS app.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5'/%3E%3Cpath d='M2 13h5l3-8 4 14 3-6h5' fill='none' stroke='%231fd62c' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=1d598296">
+<link rel="stylesheet" href="styles.css?v=8cf53b40">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -129,7 +129,7 @@
     <article class="panel win  reveal" id="error-budget">
       <header class="glow"><i></i><i></i><i></i><span>error-budget</span></header>
       <div class="row">
-        <figure class="media chart" id="budget-chart"><figcaption>Error budget left, % of the 30-day budget</figcaption></figure>
+        <div class="media"><figure class="chart" id="budget-chart"><figcaption>Error budget left, % of the 30-day budget</figcaption></figure></div>
         <div>
           <h3>Error Budget Lab</h3>
           <p class="tags">SLO · Burn rate · Alerting · JavaScript</p>
@@ -160,11 +160,11 @@
     <article class="panel win  reveal" id="otel-rollout">
       <header class="glow"><i></i><i></i><i></i><span>otel-rollout</span></header>
       <div class="row">
-        <div class="media flow"><span>Production servers</span><b aria-hidden="true">↓</b><span>OpenTelemetry Collector</span><b aria-hidden="true">↓</b><span>Splunk</span></div>
+        <div class="media"><button class="clip" type="button" aria-label="Pause or play the recording of a real trace in Grafana"><video src="assets/demo-trace.mp4?v=d6cdd616" poster="assets/demo-trace.jpg?v=d4a193b2" width="1280" height="720" muted loop playsinline preload="none"></video></button><p class="cap under">A real trace from my own test setup, not from my employer: my app sends it through an OpenTelemetry Collector to Grafana Tempo. It shows ten calls to NASA waiting for each other.</p></div>
         <div>
           <h3>OpenTelemetry Collector Rollout</h3>
           <p class="tags">OpenTelemetry · Splunk · Production servers</p>
-          <p class="about">Collectors on production servers send telemetry to Splunk in one open standard, so teams work from the same data and the format is not tied to one vendor.</p>
+          <p class="about">Collectors on production servers send telemetry to Splunk in one open standard, so teams work from the same data and the format is not tied to one vendor.<span class="chain">Servers → Collector → Splunk</span></p>
           <p class="status">Status: deployed</p>
           
         </div>
@@ -173,7 +173,7 @@
     <article class="panel win amber reveal" id="prtg-platform">
       <header class="glow"><i></i><i></i><i></i><span>prtg-platform</span></header>
       <div class="row">
-        <div class="media"><ul class="checks"><li><strong>Platform upgrade</strong> Completed, with backups and snapshots</li><li><strong>Standard email notifications</strong> Implemented and tested</li><li><strong>Separate production and test monitoring</strong> Designed</li><li><strong>Citrix NetScaler monitoring over SNMP</strong> Partly in place</li><li><strong>Automatic NetScaler outage emails</strong> In progress</li></ul></div>
+        <div class="media"><button class="clip" type="button" aria-label="Pause or play the recording of gotelemetry.de"><video src="assets/demo-prtg.mp4?v=083390f0" poster="assets/demo-prtg.jpg?v=5439fae8" width="1280" height="720" muted loop playsinline preload="none"></video></button><p class="cap under">My PRTG consulting site. The work below was done in a company network, so I do not show its screens.</p><ul class="checks"><li><strong>Platform upgrade</strong> Completed, with backups and snapshots</li><li><strong>Standard email notifications</strong> Implemented and tested</li><li><strong>Separate production and test monitoring</strong> Designed</li><li><strong>Citrix NetScaler monitoring over SNMP</strong> Partly in place</li><li><strong>Automatic NetScaler outage emails</strong> In progress</li></ul></div>
         <div>
           <h3>PRTG Platform Engineering</h3>
           <p class="tags">PRTG · SNMP · SMTP · Citrix ADC</p>
@@ -186,13 +186,13 @@
     <article class="panel win amber reveal" id="ai-monitoring">
       <header class="glow"><i></i><i></i><i></i><span>ai-monitoring</span></header>
       <div class="row">
-        <div class="media flow"><span>PRTG</span><b aria-hidden="true">↓</b><span>REST API</span><b aria-hidden="true">↓</b><span>MCP server</span><b aria-hidden="true">↓</b><span>AI assistant</span></div>
+        <div class="media"><button class="clip" type="button" aria-label="Pause or play the recording of the MCP demo"><video src="assets/demo-mcp.mp4?v=f1f41431" poster="assets/demo-mcp.jpg?v=e2861d1e" width="1280" height="720" muted loop playsinline preload="none"></video></button><p class="cap under">My own small demo with made-up sensors. The MCP server is real and speaks the PRTG API. A script stands in for the AI assistant.</p></div>
         <div>
           <h3>AI-Assisted Infrastructure Monitoring</h3>
           <p class="tags">PRTG · REST API · MCP · AI</p>
-          <p class="about">Connecting PRTG to an AI platform through its REST API and the Model Context Protocol. The goal is to ask about the state of the infrastructure in plain language.</p>
+          <p class="about">Connecting PRTG to an AI platform through its REST API and the Model Context Protocol. The goal is to ask about the state of the infrastructure in plain language.<span class="chain">PRTG → REST API → MCP → AI</span></p>
           <p class="status">Status: integration started</p>
-          
+          <div class="actions"><a class="btn" href="https://github.com/ttanlaka/ttanlaka.github.io/tree/main/demos/prtg-mcp">See the demo code ▸</a></div>
         </div>
       </div>
     </article>
@@ -243,6 +243,6 @@
     <p>After an incident, the finding becomes permanent detection, so the same problem is caught earlier next time.</p>
   </div></section>
 </main>
-<script src="app.js?v=a2c167c2"></script>
+<script src="app.js?v=fec5d995" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
