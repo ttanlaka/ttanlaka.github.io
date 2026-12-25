@@ -7,7 +7,7 @@
 <meta name="description" content="Observability engineer and Udemy instructor in Mainz, Germany. Splunk Observability Cloud, OpenTelemetry, ThousandEyes and PRTG, plus labs you can try.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5'/%3E%3Cpath d='M2 13h5l3-8 4 14 3-6h5' fill='none' stroke='%231fd62c' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=6247f952">
+<link rel="stylesheet" href="styles.css?v=7df5ed07">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -52,7 +52,30 @@
         </div>
       </div>
     </div>
-    <a class="down" href="#roles" aria-label="Scroll down"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8l10 9 10-9"/></svg></a>
+    <a class="down" href="#featured" aria-label="Scroll down"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8l10 9 10-9"/></svg></a>
+  </section>
+
+  <section class="projects" id="featured">
+    <h2>Featured Project</h2>
+    <article class="panel win  reveal" id="cosmars-monitoring">
+      <header class="glow"><i></i><i></i><i></i><span>cosmars-monitoring</span></header>
+      <div class="row">
+        <div class="media"><button class="clip" type="button" aria-label="Pause or play the Grafana recording: the database stops, error budgets turn red, alerts fire, then the burn rate falls again"><video src="assets/cosmars-grafana.mp4?v=5ec08012" poster="assets/cosmars-grafana.jpg?v=52c1b7a6" width="1280" height="720" muted loop playsinline preload="none"></video></button>
+          <p class="cap under">My real Grafana dashboard, sped up 60 times. I stop the test database, the alerts fire, then I start it again and they clear. <a href="assets/cosmars-dashboard.jpg?v=7e1201f2">See the full dashboard</a></p><table class="mini">
+          <tr><th>Journey</th><th>Good means</th><th>Target</th></tr>
+          <tr><td>Pages</td><td>Loads within 2 seconds</td><td>99.5%</td></tr>
+          <tr><td>Lesson voice</td><td>No server error</td><td>99%</td></tr>
+          <tr><td>API</td><td>No server error</td><td>99.5%</td></tr></table>
+          </div>
+        <div>
+          <h3>Monitoring COSMARS with OpenTelemetry</h3>
+          <p class="tags">OpenTelemetry · Prometheus · Tempo · Grafana · SLO</p>
+          <p class="about">My own live app as an observability project. Every server request becomes a trace, three service targets show whether users are being served well, and two burn rate alerts each link to a runbook. To test it I stopped the database, and the API alert fired after 2 minutes 52 seconds. IP addresses, cookies and full web addresses never leave the server.</p>
+          <p class="status">Status: runs on my own computer with test traffic. Production is the next step.</p>
+          <div class="actions"><a class="more" href="projects.html#cosmars">See the app <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a></div>
+        </div>
+      </div>
+    </article>
   </section>
 
   <section class="roles" id="roles">
@@ -68,7 +91,7 @@
   <section class="split">
     <div class="reveal">
       <h2>My Latest Course</h2>
-      <a class="lesson" href="https://www.udemy.com/course/splunk-observability-cloud-synthetics-and-rum-basics/" aria-label="Watch the free preview on Udemy"><img src="assets/udemy-course.jpg?v=18d23a24" width="1000" height="563" loading="lazy" alt="Cover of my Splunk Observability Cloud course"><span class="btn solid"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 8l5 3-5 3zM8 21h8"/></svg> Watch free preview</span></a>
+      <video class="lesson" src="assets/udemy-preview.mp4?v=23706405" poster="assets/udemy-course.jpg?v=18d23a24" width="1000" height="563" controls playsinline preload="none"></video>
       <h3 class="course-name"><a href="https://www.udemy.com/course/splunk-observability-cloud-synthetics-and-rum-basics/">Splunk Observability Cloud: Synthetics and RUM Basics</a></h3>
       <p class="handle">Four of the nine lessons are free to watch:</p>
       <ul class="previews"><li><span>Introduction</span><span>2:09</span></li><li><span>Creating a Splunk RUM token</span><span>3:00</span></li><li><span>How to host a web app for Splunk Synthetics monitoring</span><span>2:34</span></li><li><span>Creating a Synthetics browser test</span><span>2:31</span></li></ul>
@@ -105,23 +128,17 @@
   </section>
 
   <section class="projects" id="projects">
-    <h2>Projects</h2>
-    <article class="panel win  reveal" id="cosmars-monitoring">
-      <header class="glow"><i></i><i></i><i></i><span>cosmars-monitoring</span></header>
+    <h2>More Projects</h2>
+    <article class="panel win  reveal" id="otel-rollout">
+      <header class="glow"><i></i><i></i><i></i><span>otel-rollout</span></header>
       <div class="row">
-        <div class="media"><button class="clip" type="button" aria-label="Pause or play the Grafana recording: the database stops, error budgets turn red, alerts fire, then the burn rate falls again"><video src="assets/cosmars-grafana.mp4?v=5ec08012" poster="assets/cosmars-grafana.jpg?v=52c1b7a6" width="1280" height="720" muted loop playsinline preload="none"></video></button>
-          <p class="cap under">My real Grafana dashboard, sped up 60 times. I stop the test database, the alerts fire, then I start it again and they clear. <a href="assets/cosmars-dashboard.jpg?v=7e1201f2">See the full dashboard</a></p><table class="mini">
-          <tr><th>Journey</th><th>Good means</th><th>Target</th></tr>
-          <tr><td>Pages</td><td>Loads within 2 seconds</td><td>99.5%</td></tr>
-          <tr><td>Lesson voice</td><td>No server error</td><td>99%</td></tr>
-          <tr><td>API</td><td>No server error</td><td>99.5%</td></tr></table>
-          </div>
+        <div class="media"><button class="clip" type="button" aria-label="Pause or play the recording of a real trace in Grafana"><video src="assets/demo-trace.mp4?v=d6cdd616" poster="assets/demo-trace.jpg?v=d4a193b2" width="1280" height="720" muted loop playsinline preload="none"></video></button><p class="cap under">A real trace from my own test setup, not from my employer: my app sends it through an OpenTelemetry Collector to Grafana Tempo. It shows ten calls to NASA waiting for each other.</p></div>
         <div>
-          <h3>Monitoring COSMARS with OpenTelemetry</h3>
-          <p class="tags">OpenTelemetry · Prometheus · Tempo · Grafana · SLO</p>
-          <p class="about">My own live app as an observability project. Every server request becomes a trace, three service targets show whether users are being served well, and two burn rate alerts each link to a runbook. To test it I stopped the database, and the API alert fired after 2 minutes 52 seconds. IP addresses, cookies and full web addresses never leave the server.</p>
-          <p class="status">Status: runs on my own computer with test traffic. Production is the next step.</p>
-          <div class="actions"><a class="more" href="projects.html#cosmars">See the app <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a></div>
+          <h3>OpenTelemetry Collector Rollout</h3>
+          <p class="tags">OpenTelemetry · Splunk · Production servers</p>
+          <p class="about">Collectors on production servers send telemetry to Splunk in one open standard, so teams work from the same data and the format is not tied to one vendor.<span class="chain">Servers → Collector → Splunk</span></p>
+          <p class="status">Status: deployed</p>
+          
         </div>
       </div>
     </article>

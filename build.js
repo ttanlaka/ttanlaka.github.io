@@ -99,6 +99,8 @@ const clip = movie('cosmars-loop', 'COSMARS clip', 960, 540);
 const grafana = movie('cosmars-grafana', 'Grafana recording: the database stops, error budgets turn red, alerts fire, then the burn rate falls again', 1280, 720);
 const traceClip = movie('demo-trace', 'recording of a real trace in Grafana', 1280, 720);
 
+const gameClip = movie('demo-2048', 'recording of the 2048 game', 1280, 720);
+
 /* ---------- Udemy course ---------- */
 const COURSE = 'https://www.udemy.com/course/splunk-observability-cloud-synthetics-and-rum-basics/';
 // Save a lesson as assets/udemy-preview.mp4 and it plays here. Until then the cover opens the free preview on Udemy.
@@ -256,11 +258,25 @@ P.ai = win({
 
 P.course = win({
   id: 'udemy-course',
-  media: `<div class="media">${lesson}<p class="cap">Free lessons on Udemy</p>${previews}</div>`,
+  media: `<div class="media">${lesson}<p class="cap">The introduction lesson, read by a presenter. More free lessons on Udemy:</p>${previews}</div>`,
   title: 'Splunk Observability Cloud: Synthetics and RUM Basics',
   tags: 'Udemy · Instructor · Splunk · Synthetics · RUM',
   text: 'My practical, hands-on Udemy course on synthetic monitoring and real user monitoring. It is based on the kinds of issues engineers meet in real projects, and teaches concepts you can apply directly in your own work.',
   actions: `<a class="btn" href="${COURSE}">View on Udemy ▸</a>`,
+});
+
+P.game = win({
+  id: 'game-monitoring',
+  media: `<div class="media">${gameClip}
+          <p class="cap under">The game I monitor in my Udemy course, played here by a small script. 2048 was created by <a href="https://github.com/gabrielecirulli/2048">Gabriele Cirulli</a>; I host this copy and monitor it.</p><table class="mini words">
+          <tr><th>Test</th><th>What it checks</th></tr>
+          <tr><td>Browser test</td><td>Loads the game like a player and times every file</td></tr>
+          <tr><td>HTTP test</td><td>Checks every 10 minutes that the page answers</td></tr></table>
+          </div>`,
+  title: 'Monitoring a Web Game with Splunk Synthetics',
+  tags: 'Splunk Observability Cloud · Synthetics · Netlify',
+  text: 'The hands-on project from my Udemy course. I host a 2048 game on Netlify and let Splunk visit it from Frankfurt, Zurich, Paris and Spain, so a slow or broken page shows up before a player complains. The course then reads the results together: uptime, run duration and the load time of each file.',
+  actions: `<a class="btn" href="https://sage-beijinho-99399a.netlify.app/">Play the game ▸</a><a class="btn" href="${COURSE}">See the course ▸</a>`,
 });
 
 P.cosmars = win({
@@ -314,7 +330,11 @@ page({
         </div>
       </div>
     </div>
-    <a class="down" href="#roles" aria-label="Scroll down">${I.down}</a>
+    <a class="down" href="#featured" aria-label="Scroll down">${I.down}</a>
+  </section>
+
+  <section class="projects" id="featured">
+    <h2>Featured Project</h2>${P.otel}
   </section>
 
   <section class="roles" id="roles">
@@ -355,7 +375,7 @@ page({
   </section>
 
   <section class="projects" id="projects">
-    <h2>Projects</h2>${P.otel}${P.outage}${P.alerts}
+    <h2>More Projects</h2>${P.collector}${P.outage}${P.alerts}
     <p class="center"><a class="btn" href="projects.html">See all projects ${I.arrow}</a></p>
   </section>
 
@@ -381,7 +401,7 @@ page({
   <section class="intro"><h1>Projects</h1>
     <p>Monitoring work from my job, labs you can try in the browser, and things I build in my own time.</p>
     <p>Each one says how far it has got.</p></section>
-  <section class="projects">${P.otel}${P.outage}${P.alerts}${P.budget}${P.collector}${P.prtg}${P.ai}${P.course}${P.cosmars}
+  <section class="projects">${P.otel}${P.outage}${P.alerts}${P.budget}${P.collector}${P.course}${P.game}${P.prtg}${P.ai}${P.cosmars}
   </section>
   <section class="contact"><div class="panel reveal">
     <h2>How I work</h2>

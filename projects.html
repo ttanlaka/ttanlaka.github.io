@@ -7,7 +7,7 @@
 <meta name="description" content="Observability projects by Leo Tanlaka: OpenTelemetry, PRTG, alerting labs you can try, and the COSMARS app.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5'/%3E%3Cpath d='M2 13h5l3-8 4 14 3-6h5' fill='none' stroke='%231fd62c' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=6247f952">
+<link rel="stylesheet" href="styles.css?v=7df5ed07">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -170,6 +170,37 @@
         </div>
       </div>
     </article>
+    <article class="panel win  reveal" id="udemy-course">
+      <header class="glow"><i></i><i></i><i></i><span>udemy-course</span></header>
+      <div class="row">
+        <div class="media"><video class="lesson" src="assets/udemy-preview.mp4?v=23706405" poster="assets/udemy-course.jpg?v=18d23a24" width="1000" height="563" controls playsinline preload="none"></video><p class="cap">The introduction lesson, read by a presenter. More free lessons on Udemy:</p><ul class="previews"><li><span>Introduction</span><span>2:09</span></li><li><span>Creating a Splunk RUM token</span><span>3:00</span></li><li><span>How to host a web app for Splunk Synthetics monitoring</span><span>2:34</span></li><li><span>Creating a Synthetics browser test</span><span>2:31</span></li></ul></div>
+        <div>
+          <h3>Splunk Observability Cloud: Synthetics and RUM Basics</h3>
+          <p class="tags">Udemy · Instructor · Splunk · Synthetics · RUM</p>
+          <p class="about">My practical, hands-on Udemy course on synthetic monitoring and real user monitoring. It is based on the kinds of issues engineers meet in real projects, and teaches concepts you can apply directly in your own work.</p>
+          
+          <div class="actions"><a class="btn" href="https://www.udemy.com/course/splunk-observability-cloud-synthetics-and-rum-basics/">View on Udemy ▸</a></div>
+        </div>
+      </div>
+    </article>
+    <article class="panel win  reveal" id="game-monitoring">
+      <header class="glow"><i></i><i></i><i></i><span>game-monitoring</span></header>
+      <div class="row">
+        <div class="media"><button class="clip" type="button" aria-label="Pause or play the recording of the 2048 game"><video src="assets/demo-2048.mp4?v=febb4352" poster="assets/demo-2048.jpg?v=0c661c0d" width="1280" height="720" muted loop playsinline preload="none"></video></button>
+          <p class="cap under">The game I monitor in my Udemy course, played here by a small script. 2048 was created by <a href="https://github.com/gabrielecirulli/2048">Gabriele Cirulli</a>; I host this copy and monitor it.</p><table class="mini words">
+          <tr><th>Test</th><th>What it checks</th></tr>
+          <tr><td>Browser test</td><td>Loads the game like a player and times every file</td></tr>
+          <tr><td>HTTP test</td><td>Checks every 10 minutes that the page answers</td></tr></table>
+          </div>
+        <div>
+          <h3>Monitoring a Web Game with Splunk Synthetics</h3>
+          <p class="tags">Splunk Observability Cloud · Synthetics · Netlify</p>
+          <p class="about">The hands-on project from my Udemy course. I host a 2048 game on Netlify and let Splunk visit it from Frankfurt, Zurich, Paris and Spain, so a slow or broken page shows up before a player complains. The course then reads the results together: uptime, run duration and the load time of each file.</p>
+          
+          <div class="actions"><a class="btn" href="https://sage-beijinho-99399a.netlify.app/">Play the game ▸</a><a class="btn" href="https://www.udemy.com/course/splunk-observability-cloud-synthetics-and-rum-basics/">See the course ▸</a></div>
+        </div>
+      </div>
+    </article>
     <article class="panel win amber reveal" id="prtg-platform">
       <header class="glow"><i></i><i></i><i></i><span>prtg-platform</span></header>
       <div class="row">
@@ -193,19 +224,6 @@
           <p class="about">Connecting PRTG to an AI platform through its REST API and the Model Context Protocol. The goal is to ask about the state of the infrastructure in plain language.</p>
           <p class="status">Status: integration started</p>
           
-        </div>
-      </div>
-    </article>
-    <article class="panel win  reveal" id="udemy-course">
-      <header class="glow"><i></i><i></i><i></i><span>udemy-course</span></header>
-      <div class="row">
-        <div class="media"><a class="lesson" href="https://www.udemy.com/course/splunk-observability-cloud-synthetics-and-rum-basics/" aria-label="Watch the free preview on Udemy"><img src="assets/udemy-course.jpg?v=18d23a24" width="1000" height="563" loading="lazy" alt="Cover of my Splunk Observability Cloud course"><span class="btn solid"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 8l5 3-5 3zM8 21h8"/></svg> Watch free preview</span></a><p class="cap">Free lessons on Udemy</p><ul class="previews"><li><span>Introduction</span><span>2:09</span></li><li><span>Creating a Splunk RUM token</span><span>3:00</span></li><li><span>How to host a web app for Splunk Synthetics monitoring</span><span>2:34</span></li><li><span>Creating a Synthetics browser test</span><span>2:31</span></li></ul></div>
-        <div>
-          <h3>Splunk Observability Cloud: Synthetics and RUM Basics</h3>
-          <p class="tags">Udemy · Instructor · Splunk · Synthetics · RUM</p>
-          <p class="about">My practical, hands-on Udemy course on synthetic monitoring and real user monitoring. It is based on the kinds of issues engineers meet in real projects, and teaches concepts you can apply directly in your own work.</p>
-          
-          <div class="actions"><a class="btn" href="https://www.udemy.com/course/splunk-observability-cloud-synthetics-and-rum-basics/">View on Udemy ▸</a></div>
         </div>
       </div>
     </article>

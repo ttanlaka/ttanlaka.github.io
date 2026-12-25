@@ -120,6 +120,7 @@ h1 { font-size: clamp(42px, 6.5vw, 83px); line-height: 1.05; }
 .pipe { margin-top: 14px; color: var(--main); }
 .mini { margin-top: 8px; font-size: 14px; }
 .mini td:last-child, .mini th:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.mini.words td:last-child, .mini.words th:last-child { text-align: left; white-space: normal; }
 
 .flow { display: grid; place-items: center; align-content: center; gap: 4px; min-height: 230px; }
 .flow span { width: 76%; padding: 7px 12px; border: 1px solid var(--main); border-radius: 8px; text-align: center; color: var(--main); font-size: 16px; line-height: 1.4; }
