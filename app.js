@@ -426,7 +426,11 @@
     size();
     // With reduced motion the letters stand still, spread over the whole screen.
     const still = () => { drops = drops.map(() => Math.floor(Math.random() * c.height / CELL)); for (let i = 0; i < 14; i++) step(); };
-    addEventListener('resize', () => { size(); if (calm) still(); });
+    addEventListener('resize', () => {
+      // Phones change the height a little whenever the address bar hides. Keep the letters then.
+      if (innerWidth === c.width && Math.abs(innerHeight - c.height) < 160) return;
+      size(); if (calm) still();
+    });
     if (calm) { still(); return; }
     requestAnimationFrame(function tick(t) {
       if (t - last > 70) { last = t; step(); }
@@ -434,13 +438,20 @@
     });
   })();
 
+  /* ---------- Order of the small animations ---------- */
+  document.querySelectorAll('.stagger, .signal').forEach((g) => {
+    const parts = g.matches('.signal') ? g.querySelectorAll(':scope > span') : g.children;
+    [...parts].forEach((c, i) => c.style.setProperty('--i', i));
+    g.style.setProperty('--n', parts.length);
+  });
+
   /* ---------- Fade in ---------- */
   const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('show'); seen.unobserve(e.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
   const heroParts = [...document.querySelectorAll('.hero .reveal')];
   document.querySelectorAll('.reveal').forEach((n) => {
-    if (!calm && heroParts.includes(n)) n.style.transitionDelay = heroParts.indexOf(n) * 0.18 + 's';
+    if (!calm && heroParts.includes(n)) n.style.transitionDelay = heroParts.indexOf(n) * 0.1 + 's';
     seen.observe(n);
   });
 
@@ -450,6 +461,7 @@
   const toggle = (open) => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); };
   menu.addEventListener('click', () => toggle(!nav.classList.contains('open')));
   nav.addEventListener('click', () => toggle(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); menu.focus(); } });
   }
 
   /* ---------- Role carousel ---------- */

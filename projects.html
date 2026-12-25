@@ -6,8 +6,18 @@
 <title>Projects | Leo Tanlaka</title>
 <meta name="description" content="Observability projects by Leo Tanlaka: OpenTelemetry, PRTG, alerting labs you can try, and the COSMARS app.">
 <meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://ttanlaka.github.io/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ttanlaka.github.io/projects.html">
+<meta property="og:title" content="Projects | Leo Tanlaka">
+<meta property="og:description" content="Observability projects by Leo Tanlaka: OpenTelemetry, PRTG, alerting labs you can try, and the COSMARS app.">
+<meta property="og:image" content="https://ttanlaka.github.io/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leo Tanlaka, Observability Engineer and Udemy Instructor">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5'/%3E%3Cpath d='M2 13h5l3-8 4 14 3-6h5' fill='none' stroke='%231fd62c' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=e2fabf88">
+<link rel="stylesheet" href="styles.css?v=ac597027">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -164,7 +174,7 @@
         <div>
           <h3>OpenTelemetry Collector Rollout</h3>
           <p class="tags">OpenTelemetry · Splunk · Production servers</p>
-          <p class="about">Collectors on production servers send telemetry to Splunk in one open standard, so teams work from the same data and the format is not tied to one vendor.<span class="chain">Servers → Collector → Splunk</span></p>
+          <p class="about">Collectors on production servers send telemetry to Splunk in one open standard, so teams work from the same data and the format is not tied to one vendor.<span class="chain signal"><span>Servers</span> → <span>Collector</span> → <span>Splunk</span></span></p>
           <p class="status">Status: deployed</p>
           
         </div>
@@ -204,7 +214,7 @@
     <article class="panel win amber reveal" id="prtg-platform">
       <header class="glow"><i></i><i></i><i></i><span>prtg-platform</span></header>
       <div class="row">
-        <div class="media"><ul class="checks"><li><strong>Platform upgrade</strong> Completed, with backups and snapshots</li><li><strong>Standard email notifications</strong> Implemented and tested</li><li><strong>Separate production and test monitoring</strong> Designed</li><li><strong>Citrix NetScaler monitoring over SNMP</strong> Partly in place</li><li><strong>Automatic NetScaler outage emails</strong> In progress</li></ul></div>
+        <div class="media"><ul class="checks stagger"><li class="done"><strong>Platform upgrade</strong> Completed, with backups and snapshots</li><li class="done"><strong>Standard email notifications</strong> Implemented and tested</li><li class="open"><strong>Separate production and test monitoring</strong> Designed</li><li class="busy"><strong>Citrix NetScaler monitoring over SNMP</strong> Partly in place</li><li class="busy"><strong>Automatic NetScaler outage emails</strong> In progress</li></ul></div>
         <div>
           <h3>PRTG Platform Engineering</h3>
           <p class="tags">PRTG · SNMP · SMTP · Citrix ADC</p>
@@ -217,7 +227,7 @@
     <article class="panel win amber reveal" id="ai-monitoring">
       <header class="glow"><i></i><i></i><i></i><span>ai-monitoring</span></header>
       <div class="row">
-        <div class="media flow"><span>PRTG</span><b aria-hidden="true">↓</b><span>REST API</span><b aria-hidden="true">↓</b><span>MCP server</span><b aria-hidden="true">↓</b><span>AI assistant</span></div>
+        <div class="media flow signal"><span>PRTG</span><b aria-hidden="true">↓</b><span>REST API</span><b aria-hidden="true">↓</b><span>MCP server</span><b aria-hidden="true">↓</b><span>AI assistant</span></div>
         <div>
           <h3>AI-Assisted Infrastructure Monitoring</h3>
           <p class="tags">PRTG · REST API · MCP · AI</p>
@@ -244,10 +254,10 @@
   <section class="contact"><div class="panel reveal">
     <h2>How I work</h2>
     <p>An alarm is only useful if someone knows what to do with it. Every alert I build should reach the right person, say what is wrong and lead to a <span class="glow">fix that lasts</span>.</p>
-    <p class="chain">Detect → Notify → Diagnose → Fix → Prevent</p>
+    <span class="chain signal"><span>Detect</span> → <span>Notify</span> → <span>Diagnose</span> → <span>Fix</span> → <span>Prevent</span></span>
     <p>After an incident, the finding becomes permanent detection, so the same problem is caught earlier next time.</p>
   </div></section>
 </main>
-<script src="app.js?v=656800cf" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="app.js?v=92550094" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

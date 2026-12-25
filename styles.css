@@ -41,7 +41,7 @@ h3 { font-size: 32px; line-height: 1.2; }
 .skip:focus { left: 12px; top: 12px; z-index: 60; background: #000; padding: 8px 14px; border: 2px solid var(--main); }
 
 /* Header */
-.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; min-height: 84px; padding: 16px 32px; background: linear-gradient(#000, rgba(0, 0, 0, 0)); }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; min-height: 84px; padding: 16px 32px; background: linear-gradient(#000 62%, rgba(0, 0, 0, 0)); }
 .top a { text-decoration: none; text-shadow: var(--glow); font-weight: 700; font-size: 16px; }
 .top a:hover { color: #fff; }
 .top .home .icon { width: 34px; height: 34px; color: #59615b; }
@@ -153,7 +153,7 @@ button.n:hover { background: #10230f; }
 .handle { margin-top: 18px; }
 .split .next { margin-top: 56px; }
 .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.chain { margin: 18px 0; padding: 14px; border: 1px solid var(--dim); border-radius: 10px; text-align: center; color: var(--main); font-size: 18px; }
+.chain { display: block; margin: 18px 0; padding: 14px; border: 1px solid var(--dim); border-radius: 10px; text-align: center; color: var(--main); font-size: 18px; }
 .vcard { width: calc(100% - 32px); max-width: 412px; margin: 40px auto; padding: 32px 24px 24px; text-align: center; }
 .vcard > img { width: 116px; height: 116px; margin: 0 auto 18px; border: 3px solid var(--main); border-radius: 50%; box-shadow: var(--glow); }
 .vcard h1 { font-size: 36px; font-weight: 400; }
@@ -164,9 +164,10 @@ button.n:hover { background: #10230f; }
 .vcard .pair .btn { padding-inline: 8px; }
 .vcard h2 { margin: 26px 0 10px; font-size: 14px; }
 .vcard .link { display: flex; align-items: center; gap: 14px; padding: 10px 14px; margin-top: 8px; border: 1px solid var(--dim); border-radius: 12px; text-align: left; text-decoration: none; line-height: 1.35; }
+.vcard .link span { min-width: 0; }
 .vcard .link .icon { width: 26px; height: 26px; }
 .vcard .link:hover { border-color: var(--main); }
-.vcard small { display: block; color: #b9bfba; font-size: 14px; }
+.vcard small { display: block; overflow-wrap: anywhere; color: #b9bfba; font-size: 14px; }
 .vcard .site { margin-top: 20px; font-size: 14px; }
 
 /* Udemy lesson */
@@ -202,7 +203,7 @@ button.n:hover { background: #10230f; }
 .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 36px; padding-block: 20px; border-block: 1px solid var(--dim); }
 .controls label { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; }
 .controls output { color: var(--main); white-space: nowrap; }
-.controls input, .controls select { width: 100%; height: 32px; margin-top: 6px; accent-color: var(--main); font: inherit; }
+.controls input, .controls select { width: 100%; height: 32px; margin: 6px 0 0; accent-color: var(--main); font: inherit; }
 .controls select { background: #000; color: var(--main); border: 1px solid var(--main); border-radius: 6px; padding-inline: 8px; }
 .presets { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 28px; margin-top: 22px; }
@@ -245,8 +246,33 @@ td.fires { color: var(--critical); }
 .kit dt { color: var(--main); }
 
 /* Fade in, only when scripts run */
-.js .reveal { opacity: 0; transition: opacity 0.9s ease; }
-.js .reveal.show { opacity: 1; }
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.js .reveal.show { opacity: 1; transform: none; }
+.win.reveal { scroll-margin-top: 26px; }
+
+/* Motion */
+@view-transition { navigation: auto; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.reveal.show .stagger > *, .reveal.show.stagger > * { animation: rise 0.5s ease both; animation-delay: calc(0.25s + var(--i, 0) * 70ms); }
+/* A signal travels through the steps of a diagram */
+.signal { --n: 4; }
+.signal > span { animation: signal calc(var(--n) * 0.9s) linear infinite; animation-delay: calc(var(--i, 0) * 0.9s); }
+.chain.signal > span { padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+@keyframes signal { 0% { background: transparent; box-shadow: none; } 5%, 14% { background: rgba(31, 214, 44, 0.28); box-shadow: 0 0 14px rgba(31, 214, 44, 0.55); } 28%, 100% { background: transparent; box-shadow: none; } }
+.checks li { position: relative; padding-left: 28px; }
+.checks li::before { content: ""; position: absolute; left: 6px; top: 16px; width: 10px; height: 10px; border: 1px solid #ffd726; border-radius: 50%; }
+.checks .done::before { border-color: var(--main); background: var(--main); }
+.checks .busy::before { background: #ffd726; animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.25; } }
+.btn, .more, .top a, .link, .pill { transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+.btn:hover { transform: translateY(-2px); }
+.more .icon, .btn .icon { transition: transform 0.2s ease; }
+.more:hover .icon { transform: translateX(5px); }
+.top .social a { transition: transform 0.2s ease; }
+.top .social a:hover { transform: translateY(-3px) scale(1.08); }
+.n, .n b { transition: border-color 0.35s ease, color 0.35s ease; }
+.portrait { animation: breathe 5s ease-in-out infinite; }
+@keyframes breathe { 50% { box-shadow: 0 0 38px rgba(31, 214, 44, 0.75), 0 0 80px rgba(31, 214, 44, 0.3); } }
 
 @media (max-width: 900px) {
   .hero .panel { grid-template-columns: 1fr; gap: 32px; padding: 40px 22px; }
@@ -279,8 +305,8 @@ td.fires { color: var(--critical); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  body::before, .down, .card .tile::after, .lesson img { animation: none; }
-  .card, .js .reveal { transition: none; }
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media print {
   @page { size: A4; margin: 13mm 15mm; }
@@ -306,5 +332,5 @@ td.fires { color: var(--critical); }
   .win:last-child { break-before: page; }
   .kit div { grid-template-columns: 105pt 1fr; padding-block: 3pt; border-color: #ccc; break-inside: avoid; }
   .kit dt { font-weight: 600; }
-  .js .reveal { opacity: 1; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
 }

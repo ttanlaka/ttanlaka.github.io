@@ -30,7 +30,8 @@ const I = {
 const MAIL = 'tanlakaleo@yahoo.com';
 const LINKEDIN = 'https://www.linkedin.com/in/tanlakaleo/';
 
-function page({ file, title, description, body, home = false, bare = false }) {
+const SITE = 'https://ttanlaka.github.io/';
+function page({ file, title, description, body, home = false, bare = false, lost = false }) {
   const header = bare ? '' : `
 <header class="top">
   <a class="home${home ? '' : ' lit'}" href="index.html" aria-label="Home">${I.pulse}</a>
@@ -56,6 +57,16 @@ function page({ file, title, description, body, home = false, bare = false }) {
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta name="theme-color" content="#000000">
+${lost ? '<base href="/">\n<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${home ? '' : file}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE}${home ? '' : file}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:image" content="${SITE}assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leo Tanlaka, Observability Engineer and Udemy Instructor">
+<meta name="twitter:card" content="summary_large_image">`}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5'/%3E%3Cpath d='M2 13h5l3-8 4 14 3-6h5' fill='none' stroke='%231fd62c' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -90,10 +101,10 @@ function win({ id, dot = '', media, title, tags, text, status = '', actions = ''
       </div>${extra}
     </article>`;
 }
-const path4 = (...steps) => `<span class="chain">${steps.join(' → ')}</span>`;
+const path4 = (...steps) => `<span class="chain signal">${steps.map((s) => `<span>${s}</span>`).join(' → ')}</span>`;
 const film = (video, caption) => `<div class="media">${video}<p class="cap under">${caption}</p></div>`;
-const flow = (...steps) => `<div class="media flow">${steps.map((s) => `<span>${s}</span>`).join('<b aria-hidden="true">↓</b>')}</div>`;
-const states = (rows) => `<div class="media"><ul class="checks">${rows.map(([a, b]) => `<li><strong>${a}</strong> ${b}</li>`).join('')}</ul></div>`;
+const flow = (...steps) => `<div class="media flow signal">${steps.map((s) => `<span>${s}</span>`).join('<b aria-hidden="true">↓</b>')}</div>`;
+const states = (rows) => `<div class="media"><ul class="checks stagger">${rows.map(([a, b, s]) => `<li class="${s}"><strong>${a}</strong> ${b}</li>`).join('')}</ul></div>`;
 
 /* ---------- Moving pictures ---------- */
 const movie = (file, name, w, h) => `<button class="clip" type="button" aria-label="Pause or play the ${name}"><video src="assets/${file}.mp4" poster="assets/${file}.jpg" width="${w}" height="${h}" muted loop playsinline preload="none"></video></button>`;
@@ -237,11 +248,11 @@ P.prtg = win({
   id: 'prtg-platform',
   dot: 'amber',
   media: states([
-    ['Platform upgrade', 'Completed, with backups and snapshots'],
-    ['Standard email notifications', 'Implemented and tested'],
-    ['Separate production and test monitoring', 'Designed'],
-    ['Citrix NetScaler monitoring over SNMP', 'Partly in place'],
-    ['Automatic NetScaler outage emails', 'In progress'],
+    ['Platform upgrade', 'Completed, with backups and snapshots', 'done'],
+    ['Standard email notifications', 'Implemented and tested', 'done'],
+    ['Separate production and test monitoring', 'Designed', 'open'],
+    ['Citrix NetScaler monitoring over SNMP', 'Partly in place', 'busy'],
+    ['Automatic NetScaler outage emails', 'In progress', 'busy'],
   ]),
   title: 'PRTG Platform Engineering',
   tags: 'PRTG · SNMP · SMTP · Citrix ADC',
@@ -321,11 +332,11 @@ page({
   </section>
 
   <section class="projects" id="featured">
-    <h2>Featured Project</h2>${P.otel}
+    <h2 class="reveal">Featured Project</h2>${P.otel}
   </section>
 
   <section class="roles" id="roles">
-    <h2>Experience</h2>
+    <h2 class="reveal">Experience</h2>
     <div class="stage" id="stage">
       ${card('<img src="assets/logo-uffective.jpg" width="567" height="120" alt="">', 'Uffective', 'Data Engineer | Early 2022')}
       ${card('<img src="assets/logo-accenture.svg" width="117" height="30" alt="">', 'Accenture', 'Observability Engineer | 2022 to 2024')}
@@ -345,7 +356,7 @@ page({
     </div>
     <div class="reveal">
       <h2>What I Work With</h2>
-      <ul class="tools">${['Splunk Observability Cloud', 'OpenTelemetry', 'Cisco ThousandEyes', 'PRTG', 'Splunk ITSI', 'Splunk Enterprise', 'Datadog', 'Prometheus', 'Grafana', 'Kubernetes', 'OpenShift', 'Azure', 'AWS', 'Terraform', 'Ansible'].map((t) => `<li class="pill">${t}</li>`).join('')}</ul>
+      <ul class="tools stagger">${['Splunk Observability Cloud', 'OpenTelemetry', 'Cisco ThousandEyes', 'PRTG', 'Splunk ITSI', 'Splunk Enterprise', 'Datadog', 'Prometheus', 'Grafana', 'Kubernetes', 'OpenShift', 'Azure', 'AWS', 'Terraform', 'Ansible'].map((t) => `<li class="pill">${t}</li>`).join('')}</ul>
       <h2 class="next">What I Build</h2>
       ${clip}
       <p class="handle">COSMARS, my 3D solar system for the web and iPhone.</p>
@@ -354,7 +365,7 @@ page({
   </section>
 
   <section class="projects" id="projects">
-    <h2>More Projects</h2>${P.collector}${P.outage}${P.alerts}
+    <h2 class="reveal">More Projects</h2>${P.collector}${P.outage}${P.alerts}
     <p class="center"><a class="btn" href="projects.html">See all projects ${I.arrow}</a></p>
   </section>
 
@@ -386,7 +397,7 @@ page({
   <section class="contact"><div class="panel reveal">
     <h2>How I work</h2>
     <p>An alarm is only useful if someone knows what to do with it. Every alert I build should reach the right person, say what is wrong and lead to a <span class="glow">fix that lasts</span>.</p>
-    <p class="chain">Detect → Notify → Diagnose → Fix → Prevent</p>
+    ${path4('Detect', 'Notify', 'Diagnose', 'Fix', 'Prevent')}
     <p>After an incident, the finding becomes permanent detection, so the same problem is caught earlier next time.</p>
   </div></section>`,
 });
@@ -397,7 +408,7 @@ page({
   title: 'Leo Tanlaka · Contact',
   description: 'Contact Leo Tanlaka, observability engineer in Mainz, Germany.',
   body: `
-  <section class="vcard panel reveal">
+  <section class="vcard panel reveal stagger">
     <img src="assets/leo-tanlaka.jpg" width="716" height="716" alt="Portrait of Leo Tanlaka">
     <h1>Leo Tanlaka</h1>
     <p class="job-line">Observability Engineer · Udemy Instructor</p>
@@ -412,9 +423,19 @@ page({
   </section>`,
 });
 
+/* ---------- Wrong or old address ---------- */
+page({
+  file: '404.html', lost: true,
+  title: 'Page not found | Leo Tanlaka',
+  description: 'This page does not exist.',
+  body: `
+  <section class="intro"><h1>404</h1><p>No signal here. This page was moved or never existed.</p>
+    <div class="actions center"><a class="btn solid" href="index.html">Home ${I.arrow}</a><a class="btn" href="projects.html">Projects ${I.arrow}</a></div></section>`,
+});
+
 /* ---------- Resume ---------- */
 const job = (when, title, org, items) => `
-  <article class="panel win">
+  <article class="panel win reveal">
     <header class="glow"><i></i><i></i><i></i><span>${when}</span></header>
     <div class="job"><h2>${title}</h2><p class="org">${org}</p>
       <ul>${items.map((t) => `<li>${t}</li>`).join('')}</ul></div>
@@ -450,7 +471,7 @@ ${job('2022-01 to 2022-06', 'Data Engineer', 'Uffective GmbH, Neuss', [
     'Built Tableau dashboards that replaced manual project reporting, and optimised the SQL and data models behind them.'])}
 ${job('Own project', 'Monitoring COSMARS with OpenTelemetry', 'cosmars.space', [
     'Added server tracing, three service level objectives, burn rate alerts and runbooks to my own live app. It runs locally with test traffic; production is the next step.'])}
-  <article class="panel win">
+  <article class="panel win reveal">
     <header class="glow"><i></i><i></i><i></i><span>Skills</span></header>
     <dl class="job kit">
       <div><dt>Certifications</dt><dd>Splunk Observability Cloud, Splunk Enterprise Certified Admin, Splunk IT Service Intelligence, Splunk Core Certified User, Datadog, Cribl, Site Reliability Engineer, Professional Scrum</dd></div>
@@ -465,4 +486,4 @@ ${job('Own project', 'Monitoring COSMARS with OpenTelemetry', 'cosmars.space', [
   </article>
   </section>`,
 });
-console.log('Wrote index, projects, contact and resume.');
+console.log('Wrote index, projects, contact, resume and 404.');
