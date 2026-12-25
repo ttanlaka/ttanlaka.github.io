@@ -110,8 +110,8 @@
     <article class="panel win  reveal" id="cosmars-monitoring">
       <header class="glow"><i></i><i></i><i></i><span>cosmars-monitoring</span></header>
       <div class="row">
-        <div class="media"><a class="zoom" href="assets/cosmars-dashboard.jpg?v=aa151566"><img src="assets/cosmars-dashboard.jpg?v=aa151566" width="1400" height="845" loading="lazy" alt="Grafana dashboard during the test: error budgets in red, burn rate rising and two alerts firing"></a>
-          <p class="cap">My Grafana dashboard during an outage I caused on purpose. Select it to enlarge.</p><table class="mini">
+        <div class="media"><a class="zoom" href="assets/cosmars-dashboard.jpg?v=7e1201f2"><img src="assets/cosmars-dashboard.jpg?v=7e1201f2" width="1400" height="845" loading="lazy" alt="Grafana dashboard during the test: error budgets in red, burn rate rising, and API and lesson voice alerts firing"></a>
+          <p class="cap">My Grafana dashboard during an outage I caused on purpose. The earlier pages alert is from before I had started the app. Select it to enlarge.</p><table class="mini">
           <tr><th>Journey</th><th>Good means</th><th>Target</th></tr>
           <tr><td>Pages</td><td>Loads within 2 seconds</td><td>99.5%</td></tr>
           <tr><td>Lesson voice</td><td>No server error</td><td>99%</td></tr>
@@ -120,7 +120,7 @@
         <div>
           <h3>Monitoring COSMARS with OpenTelemetry</h3>
           <p class="tags">OpenTelemetry · Prometheus · Tempo · Grafana · SLO</p>
-          <p class="about">My own live app as an observability project. Every server request becomes a trace, three service targets show whether users are being served well, and two burn rate alerts each link to a runbook. To test it I stopped the database, and the first alert fired after 2 minutes 45 seconds. IP addresses, cookies and full web addresses never leave the server.</p>
+          <p class="about">My own live app as an observability project. Every server request becomes a trace, three service targets show whether users are being served well, and two burn rate alerts each link to a runbook. To test it I stopped the database, and the API alert fired after 2 minutes 52 seconds. IP addresses, cookies and full web addresses never leave the server.</p>
           <p class="status">Status: runs on my own computer with test traffic. Production is the next step.</p>
           <div class="actions"><a class="more" href="projects.html#cosmars">See the app <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a></div>
         </div>

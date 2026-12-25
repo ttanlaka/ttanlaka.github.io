@@ -108,8 +108,8 @@ const P = {};
 
 P.otel = win({
   id: 'cosmars-monitoring',
-  media: `<div class="media"><a class="zoom" href="assets/cosmars-dashboard.jpg"><img src="assets/cosmars-dashboard.jpg" width="1400" height="845" loading="lazy" alt="Grafana dashboard during the test: error budgets in red, burn rate rising and two alerts firing"></a>
-          <p class="cap">My Grafana dashboard during an outage I caused on purpose. Select it to enlarge.</p><table class="mini">
+  media: `<div class="media"><a class="zoom" href="assets/cosmars-dashboard.jpg"><img src="assets/cosmars-dashboard.jpg" width="1400" height="845" loading="lazy" alt="Grafana dashboard during the test: error budgets in red, burn rate rising, and API and lesson voice alerts firing"></a>
+          <p class="cap">My Grafana dashboard during an outage I caused on purpose. The earlier pages alert is from before I had started the app. Select it to enlarge.</p><table class="mini">
           <tr><th>Journey</th><th>Good means</th><th>Target</th></tr>
           <tr><td>Pages</td><td>Loads within 2 seconds</td><td>99.5%</td></tr>
           <tr><td>Lesson voice</td><td>No server error</td><td>99%</td></tr>
@@ -117,7 +117,7 @@ P.otel = win({
           </div>`,
   title: 'Monitoring COSMARS with OpenTelemetry',
   tags: 'OpenTelemetry · Prometheus · Tempo · Grafana · SLO',
-  text: 'My own live app as an observability project. Every server request becomes a trace, three service targets show whether users are being served well, and two burn rate alerts each link to a runbook. To test it I stopped the database, and the first alert fired after 2 minutes 45 seconds. IP addresses, cookies and full web addresses never leave the server.',
+  text: 'My own live app as an observability project. Every server request becomes a trace, three service targets show whether users are being served well, and two burn rate alerts each link to a runbook. To test it I stopped the database, and the API alert fired after 2 minutes 52 seconds. IP addresses, cookies and full web addresses never leave the server.',
   status: 'runs on my own computer with test traffic. Production is the next step.',
   actions: more('#cosmars', 'See the app'),
 });
