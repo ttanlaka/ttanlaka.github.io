@@ -370,6 +370,21 @@
     });
   });
 
+  // The course thumbnail moves silently. A click swaps it for the full lesson with sound.
+  document.querySelectorAll('[data-lesson]').forEach((a) => {
+    const small = a.querySelector('video');
+    small.muted = true;
+    watching.observe(small);
+    a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      watching.unobserve(small); small.pause();
+      const v = document.createElement('video');
+      Object.assign(v, { className: 'lesson', src: a.href, poster: small.poster, controls: true, playsInline: true, width: 1280, height: 720 });
+      a.replaceWith(v); v.focus(); v.play().catch(() => {});
+    });
+  });
+
   /* ---------- Typed role ---------- */
   const typed = $('typed');
   if (typed && !calm) {
