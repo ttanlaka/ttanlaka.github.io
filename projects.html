@@ -7,7 +7,7 @@
 <meta name="description" content="Observability projects by Leo Tanlaka: OpenTelemetry, PRTG, alerting labs you can try, and the COSMARS app.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5'/%3E%3Cpath d='M2 13h5l3-8 4 14 3-6h5' fill='none' stroke='%231fd62c' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=97efa24a">
+<link rel="stylesheet" href="styles.css?v=1d598296">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -39,8 +39,8 @@
     <article class="panel win  reveal" id="cosmars-monitoring">
       <header class="glow"><i></i><i></i><i></i><span>cosmars-monitoring</span></header>
       <div class="row">
-        <div class="media"><a class="zoom" href="assets/cosmars-dashboard.jpg?v=7e1201f2"><img src="assets/cosmars-dashboard.jpg?v=7e1201f2" width="1400" height="845" loading="lazy" alt="Grafana dashboard during the test: error budgets in red, burn rate rising, and API and lesson voice alerts firing"></a>
-          <p class="cap">My Grafana dashboard during an outage I caused on purpose. The earlier pages alert is from before I had started the app. Select it to enlarge.</p><table class="mini">
+        <div class="media"><button class="clip" type="button" aria-label="Pause or play the Grafana recording: the database stops, error budgets turn red, alerts fire, then the burn rate falls again"><video src="assets/cosmars-grafana.mp4?v=5ec08012" poster="assets/cosmars-grafana.jpg?v=52c1b7a6" width="1280" height="720" muted loop playsinline preload="none"></video></button>
+          <p class="cap under">My real Grafana dashboard, sped up 60 times. I stop the test database, the alerts fire, then I start it again and they clear. <a href="assets/cosmars-dashboard.jpg?v=7e1201f2">See the full dashboard</a></p><table class="mini">
           <tr><th>Journey</th><th>Good means</th><th>Target</th></tr>
           <tr><td>Pages</td><td>Loads within 2 seconds</td><td>99.5%</td></tr>
           <tr><td>Lesson voice</td><td>No server error</td><td>99%</td></tr>

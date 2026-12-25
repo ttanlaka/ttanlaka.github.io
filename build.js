@@ -93,7 +93,9 @@ const flow = (...steps) => `<div class="media flow">${steps.map((s) => `<span>${
 const states = (rows) => `<div class="media"><ul class="checks">${rows.map(([a, b]) => `<li><strong>${a}</strong> ${b}</li>`).join('')}</ul></div>`;
 
 /* ---------- Moving pictures ---------- */
-const clip = `<button class="clip" type="button" aria-label="Pause or play the COSMARS clip"><video src="assets/cosmars-loop.mp4" poster="assets/cosmars-loop.jpg" width="960" height="540" muted loop playsinline preload="none"></video></button>`;
+const movie = (file, name, w, h) => `<button class="clip" type="button" aria-label="Pause or play the ${name}"><video src="assets/${file}.mp4" poster="assets/${file}.jpg" width="${w}" height="${h}" muted loop playsinline preload="none"></video></button>`;
+const clip = movie('cosmars-loop', 'COSMARS clip', 960, 540);
+const grafana = movie('cosmars-grafana', 'Grafana recording: the database stops, error budgets turn red, alerts fire, then the burn rate falls again', 1280, 720);
 
 /* ---------- Udemy course ---------- */
 const COURSE = 'https://www.udemy.com/course/splunk-observability-cloud-synthetics-and-rum-basics/';
@@ -108,8 +110,8 @@ const P = {};
 
 P.otel = win({
   id: 'cosmars-monitoring',
-  media: `<div class="media"><a class="zoom" href="assets/cosmars-dashboard.jpg"><img src="assets/cosmars-dashboard.jpg" width="1400" height="845" loading="lazy" alt="Grafana dashboard during the test: error budgets in red, burn rate rising, and API and lesson voice alerts firing"></a>
-          <p class="cap">My Grafana dashboard during an outage I caused on purpose. The earlier pages alert is from before I had started the app. Select it to enlarge.</p><table class="mini">
+  media: `<div class="media">${grafana}
+          <p class="cap under">My real Grafana dashboard, sped up 60 times. I stop the test database, the alerts fire, then I start it again and they clear. <a href="assets/cosmars-dashboard.jpg">See the full dashboard</a></p><table class="mini">
           <tr><th>Journey</th><th>Good means</th><th>Target</th></tr>
           <tr><td>Pages</td><td>Loads within 2 seconds</td><td>99.5%</td></tr>
           <tr><td>Lesson voice</td><td>No server error</td><td>99%</td></tr>
