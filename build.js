@@ -271,7 +271,7 @@ P.ai = win({
 
 P.insights = win({
   id: 'insights-for-prtg',
-  media: film(movie('demo-insights', 'recording of Insights for PRTG: the home page, a failure that spreads over the network map, then alarm emails sorted by the fix that could have stopped them', 1280, 720), 'The app with made-up sample data: the home page, a failure replayed on the network map, and an estimate of the alarm emails you could avoid.'),
+  media: film(movie('demo-insights', 'recording of Insights for PRTG: the live network, a failure with the graphs of the hours before it, an outage replayed on the network map, then the alarm emails that could be avoided', 1280, 720), 'The app with made-up sample data: the live network, what a server measured before it failed, a failure replayed on the map, and the alarm emails you could avoid.'),
   title: 'Insights for PRTG',
   tags: 'PRTG · Alert noise · React · TypeScript · PowerShell',
   text: 'PRTG tells you what is down. This open source Windows app shows the few causes behind most alarms, what the downtime cost and which disk fills up next. A network map replays how a failure spread and explains the probable root cause. The app also estimates which dependencies and waiting times would reduce alarm emails. Every error is explained in plain words, and a report for managers is one click away. It only reads from PRTG, and the data stays on your PC.',
